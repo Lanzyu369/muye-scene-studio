@@ -1,6 +1,6 @@
 # 幕屿 · Muye Scene Studio
 
-[进入互动工坊](https://lanzyu369.github.io/muye-scene-studio/)
+[中文体验](https://lanzyu369.github.io/muye-scene-studio/) · [English edition](https://lanzyu369.github.io/muye-scene-studio/en/)
 
 一份独立运行的互动叙事界面原型。可以切换三篇原创故事，或把自己的 JSON 文件拖入页面。
 
@@ -18,3 +18,9 @@
 - 图片与文字在本机处理。请仅分享有权使用的内容，关闭页面前保存工程。
 - 示例剧情、代码及插画由 AI 辅助创作。插画中的人物和故事为虚构。
 
+
+## English
+
+[Try Muye in English](https://lanzyu369.github.io/muye-scene-studio/en/). Open **Examples** for three illustrated stories. **Import** accepts JSON character cards. Try “Move stats left” or “Stack choices” under **Quick edits**, then undo just the last change. **Export** saves an editable project or a standalone HTML player.
+
+The page runs locally with prewritten branches, handcrafted layout rules, and original AI-generated illustrations. No API key, external inference or account required. The phone preview simulates a 390 × 844 viewport. The editable JSON excludes locally uploaded images. To keep your chosen image in a playable copy, export HTML instead.
