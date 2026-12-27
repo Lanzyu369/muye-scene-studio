@@ -84,7 +84,16 @@ h2{font-size:1rem;font-weight:625}.commandHead h2{font-size:.98rem}
 .field,.range{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .field h4,.range span,.inputLabel{font-size:.9rem;font-weight:500}.switches{padding:3px;background:#e8ece6;gap:3px;border-radius:8px;font-size:.85rem}.switches button{min-width:51px;padding:5px 8px;border-radius:6px;color:#687266}.switches button[aria-pressed=true]{background:white;color:var(--deep);box-shadow:0 1px 4px #19332419}
 .range{display:grid;grid-template-columns:86px 1fr 35px}.range input{min-width:0;width:100%}.range output{font: .825rem var(--mono);text-align:right}
-.swatches{display:flex;justify-content:space-between;gap:5px;margin-top:12px}.swatches label{display:grid;justify-items:center;gap:4px;font-size:.845rem}.swatches input{width:50px;height:32px;padding:2px;border:none;border-radius:6px;background:#e6e9e4;cursor:pointer}
+.swatches{display:flex;justify-content:space-between;gap:5px;margin-top:12px}.swatches label{display:grid;justify-items:center;gap:4px;font-size:.845rem}.swatches input,.itemRow input[type=color]{width:50px;height:32px;padding:2px;border:none;border-radius:6px;background:#e6e9e4;cursor:pointer}
+.localPaint>div{display:grid;justify-items:center;gap:3px}
+.inherit{color:var(--accent-ui);min-height:27px;min-width:42px;font-size:.78rem;border-radius:6px}
+.inherit:disabled{opacity:1;color:var(--muted)}
+.inherit:enabled{background:#e4eee4}
+.itemRow{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:.875rem;min-width:0}
+.itemRow>i{font:.8rem var(--mono);color:var(--accent-ui)}
+.itemRow>span{min-width:0;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.itemRow select{background:white;border:1px solid var(--edge);border-radius:7px;padding:5px 7px;width:102px;height:33px}
+.itemRow input[type=color]{display:block}
 .checks,.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.checks label{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.9rem}
 .inputLabel{display:block;margin-top:14px;min-width:0}.inputLabel :is(input,textarea){margin-top:6px;display:block;font-weight:400}.statLine{display:grid;grid-template-columns:1.25fr 1fr .8fr 26px;align-items:center;gap:6px;margin-top:8px}
 .statLine input:not([type=range],[type=checkbox],[type=color]){min-width:0;padding:7px 6px;font-size:.875rem}.captions{font-size:.8rem;color:var(--muted)}.statLine button{width:28px}
@@ -106,7 +115,7 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 .importThemes b{position:absolute;top:7px;left:7px;padding:3px 8px;background:#faffe8ed;color:#234939;font-size:.78rem;border-radius:6px}
 .saveModes,.historyList,.allMetrics{display:grid;gap:10px}.saveModes button,.historyList button{width:100%;padding:17px;gap:16px;align-items:center;flex-direction:row;justify-content:flex-start}.saveModes small,.historyList small{display:block;margin-top:5px;color:var(--muted);line-height:1.6}
 .historyList button{padding:12px;font-size:.9rem}.historyList button svg{margin-left:auto}.historyList button span:first-child{font:.85rem var(--mono);color:var(--accent-ui)}
-.allMetrics{--bar:#37735e;--stat-size:16px;padding:4px}.allMetrics .meter{padding:8px;border:0;max-width:100%}.allMetrics .rail{background:#dce6e0}
+.allMetrics{grid-template-columns:minmax(0,1fr);--bar:#37735e;--stat-size:16px;padding:4px}.allMetrics .meter{padding:8px;border:0;max-width:100%}.allMetrics .rail{background:#dce6e0}
 .items{list-style:none;padding:0}.items li{display:flex;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--edge)}.items li:last-child{border:0}.items svg,.goal svg{color:#936522}
 .goal{display:flex;align-items:flex-start;gap:16px}.goal p{margin-top:6px}.log article{padding:12px 0;border-top:1px solid var(--edge)}.log article:first-child{border:0;padding-top:0}.log p{margin-top:7px}
 #toast{opacity:0;transition:opacity .16s;position:fixed;inset:auto auto max(27px,env(safe-area-inset-bottom)) 50%;translate:-50% 0;color:white;background:#152b26f5;font-size:.9rem;max-width:min(430px,85vw);width:max-content;line-height:1.55;padding:10px 18px;border:1px solid #fff3;border-radius:10px;z-index:40;pointer-events:none}#toast.on{opacity:1}
@@ -114,7 +123,7 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 .backdrop,.art,.wash,.film{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
 .backdrop{z-index:-3}.art{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus) 15%;transform:scale(var(--zoom));transform-origin:var(--focus) 25%;z-index:0;user-select:none}
 .wash{z-index:1;background:linear-gradient(180deg,#03171973 0,transparent 25%,transparent 45%,#09161945 70%,#041219d6 100%),linear-gradient(115deg,#07191f51,transparent 42%),rgba(2,9,14,var(--shadow))}
-.film{inset:12px;z-index:-1;border:1px solid #edd39750;clip-path:polygon(0 0,27% 0,27% 1px,73% 1px,73% 0,100% 0,100% 100%,73% 100%,73% calc(100% - 1px),27% calc(100% - 1px),27% 100%,0 100%)}
+.film{inset:12px;z-index:-1;transform:translateZ(0);border:1px solid #edd39750;clip-path:polygon(0 0,27% 0,27% 1px,73% 1px,73% 0,100% 0,100% 100%,73% 100%,73% calc(100% - 1px),27% calc(100% - 1px),27% 100%,0 100%)}
 .hud{position:absolute;inset:0;pointer-events:none}.hud>*{pointer-events:auto}
 .workHeading{position:absolute;top:var(--v);left:var(--gap);max-width:calc(100% - 270px);color:var(--title);text-shadow:0 2px 9px #041614bf}
 .headingBox,.location,.meterTitle,.speaker,.tools,.speechTitle,.speak{display:flex;align-items:center;min-width:0}
@@ -125,7 +134,17 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 .location i{height:13px;width:1px;background:#fff8;margin:0 5px}.location span,.location time{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.location time{font-variant-numeric:tabular-nums}.location svg{color:#f4cd86}
 .meters{position:absolute;top:var(--v);right:var(--gap);display:grid;background:color-mix(in srgb,var(--fixed-paper) 81%,transparent);backdrop-filter:blur(17px);padding:18px 19px;gap:15px;color:var(--fixed-ink);border:1px solid var(--accent-line);border-radius:8px;grid-template-columns:minmax(0,1fr);width:clamp(182px,21cqw,230px);box-shadow:0 8px 25px #030f1721;overflow:hidden}
 .meter{align-items:stretch;gap:8px;flex-direction:column;font-size:var(--stat-size);min-width:0;line-height:1.3;width:100%}.meterTitle{gap:8px}
-.meterTitle svg{color:var(--bar)}.meterTitle span,.meterTitle b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meterTitle b{font:500 .98em/1.24 var(--mono);margin-left:auto;max-width:53%}
+.meterTitle svg{color:var(--bar)}.meterTitle span,.meterTitle b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meterTitle b{font:500 .98em/1.24 var(--mono);margin-left:auto;flex:none;max-width:100%}
+.meterName{display:flex;min-width:0;text-align:left}
+.meterName em{font:inherit;white-space:pre;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.meterName em+em{flex:none}
+.stacked .meterTitle{flex-wrap:wrap;row-gap:2px;text-align:left}
+.stacked .meterName{flex:1 1 0}
+.stacked .meterTitle b{flex-basis:100%}
+.stacked .splitValue small{display:block}
+.allMetrics .meterTitle{display:grid;grid-template-columns:16px minmax(0,1fr);text-align:left;gap:3px 8px}
+.allMetrics .meterTitle b{grid-column:2;margin:0}
+.allMetrics .meterTitle span,.allMetrics .meterTitle b{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere;min-width:0;max-width:none}
 .meterTitle small{font-size:.88em;opacity:.77}.rail{position:relative;display:block;height:4px;border-radius:4px;background:#e3e8e735;overflow:hidden}.rail i{display:block;height:100%;background:var(--bar);border-radius:inherit}.rail.text{height:4px;opacity:0}
 .extra{background:color-mix(in srgb,var(--ink) 11%,transparent);padding:4px;border-radius:3px;font-size:.8rem}
 .stats-left .meters{left:var(--gap);right:auto}.stats-left .workHeading{right:var(--gap);left:auto}.stats-left .headingBox,.stats-left .location{margin-left:auto;justify-content:flex-end}
@@ -137,14 +156,14 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 .corner{position:absolute;width:18px;height:18px;border-color:var(--accent);border-style:solid;border-width:0;pointer-events:none;opacity:.82}.corner.a{top:7px;left:7px;border-top-width:1px;border-left-width:1px;border-radius:max(0px,calc(var(--radius) - 6px)) 0 0}.corner.b{bottom:7px;right:7px;border-bottom-width:1px;border-right-width:1px;border-radius:0 0 max(0px,calc(var(--radius) - 6px)) 0}
 .speechTitle{justify-content:space-between;gap:16px;min-height:30px;flex:none}
 .speaker{font-family:var(--serif);color:var(--accent);gap:10px;overflow:hidden}.speaker b,.speaker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.speaker b{font-size:1.22rem;letter-spacing:.1em;line-height:1.45}.speaker span{font-size:.83rem;padding-left:12px;border-left:1px solid var(--accent-line);opacity:.88;font-family:var(--sans);letter-spacing:.08em}
+.speaker b{color:var(--speaker-color,inherit);font-size:1.22rem;letter-spacing:.1em;line-height:1.45}.speaker span{font-size:.83rem;padding-left:12px;border-left:1px solid var(--accent-line);opacity:.88;font-family:var(--sans);letter-spacing:.08em}
 .tools{gap:19px;flex:none;color:color-mix(in srgb,var(--ink) 84%,transparent)}.tools button{font-size:.86rem;gap:5px;white-space:nowrap;min-height:30px}.tools button:hover{color:var(--accent)}
-.speech{font-family:var(--body-font);white-space:pre-line;letter-spacing:.048em;font-size:var(--font-size);font-weight:var(--weight);line-height:var(--line);max-height:14.5cqh;min-height:calc(2em * var(--line));margin:clamp(7px,1.4cqh,20px) 0 clamp(12px,2cqh,20px);overflow-wrap:anywhere;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent-line) transparent}
-.choices{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:11px;flex:none}
-.choices button{font-size:var(--choice-size);border:1px solid var(--accent-line);border-radius:var(--choice-radius);position:relative;overflow:hidden;background:color-mix(in srgb,var(--accent) 5%,transparent);padding:11px 13px;min-height:43px;line-height:1.45;gap:12px;min-width:0;letter-spacing:.04em}
-.choices i{font: .84em var(--mono);color:var(--accent);flex:none}
+.speech{color:var(--dialog-color,inherit);font-family:var(--body-font);white-space:pre-line;letter-spacing:.048em;font-size:var(--font-size);font-weight:var(--weight);line-height:var(--line);max-height:14.5cqh;min-height:calc(2em * var(--line));margin:clamp(7px,1.4cqh,20px) 0 clamp(12px,2cqh,20px);overflow-wrap:anywhere;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent-line) transparent}
+.choices{--base-size:var(--choice-size);display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:11px;flex:none}
+.choices button{font-size:var(--item-size,var(--base-size));border:1px solid var(--accent-line);border-radius:var(--choice-radius);position:relative;overflow:hidden;color:var(--option-color,inherit);background:var(--option-bg,color-mix(in srgb,var(--accent) 5%,transparent));padding:11px 13px;min-height:43px;line-height:max(1.05em,calc(var(--base-size)*1.45));gap:12px;min-width:0;letter-spacing:.04em}
+.choices i{font:calc(var(--base-size)*.84) var(--mono);color:var(--accent);flex:none}
 .choices span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.choices button:hover,.choices button:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+.choices button:hover,.choices button:focus-visible{background:var(--option-bg,color-mix(in srgb,var(--accent) 18%,transparent));border-color:var(--accent)}
 .mode-rows .choices{display:flex;flex-direction:column;gap:7px;max-height:19cqh;min-height:52px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent-line) transparent}.mode-rows .choices button{flex:none;justify-content:flex-start;min-height:36px;padding:7px 14px}.mode-rows .choices button span{white-space:normal;overflow-wrap:anywhere;text-align:left}
 .speak{margin-top:clamp(11px,2.25cqh,19px);border-top:1px solid var(--trim);padding-top:clamp(7px,1.35cqh,14px);gap:4px;flex:none}.speak i{display:flex;opacity:.75}
 .speak input:not([type=range],[type=checkbox],[type=color]){font-size:.92rem;padding:5px 8px;background:none;color:inherit;border:none;box-shadow:none;flex:1}
@@ -194,7 +213,7 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
  .location>svg{width:13px}.location span{max-width:calc(100% - 20px)}.location i{display:none}.location time{margin-left:auto}.location svg:last-of-type{display:none}
  .seal{font-size:.83rem;padding:2px 4px}.ink .byline{font-size:.69rem}.orbital .shipMark{padding:5px}.orbital .shipMark svg{width:26px;height:26px}
  .meters,.stats-left .meters,.stats-top .meters{position:absolute;top:81px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;padding:11px 12px;width:auto;border-radius:5px}
- .meters .meter{flex:1;gap:6px;font-size:clamp(12px,calc(var(--stat-size)*.95),18px)}.meterTitle{gap:5px}.meterTitle svg{display:none}.meterTitle b{max-width:65%;font-size:.91em}.rail,.orbital .rail{height:3px}
+ .meters .meter{flex:1;gap:6px;font-size:clamp(12px,calc(var(--stat-size)*.95),18px)}.meterTitle{gap:5px}.meterTitle svg{display:none}.meterTitle b{font-size:.91em}.rail,.orbital .rail{height:3px}
  .stats-left .meters,.stats-right .meters{max-width:90%;top:clamp(165px,39cqh,45cqh)}
  .stats-left .meters{right:23px}.stats-right .meters{left:23px}
  .stats-top .meters{max-width:none}
@@ -206,7 +225,8 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
  .speech{font-size:clamp(15px,calc(var(--font-size)*.93),23px);line-height:var(--line);margin:9px 0 12px;min-height:0;max-height:16.65cqh;letter-spacing:.02em;flex:none}
  .choices,.mode-rows .choices{gap:6px;min-height:0;display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;max-height:19cqh}
  .mode-rows .choices{display:flex}
- .choices button,.orbital .choices button{font-size:clamp(13px,calc(var(--choice-size)*.94),19px);padding:9px 6px;min-height:40px;justify-content:center;letter-spacing:0}
+ .choices{--base-size:clamp(13px,calc(var(--choice-size)*.94),19px)}
+ .choices button,.orbital .choices button{padding:9px 6px;min-height:40px;justify-content:center;letter-spacing:0}
  .choices button i{display:none}.choices button span{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
  .mode-rows .choices button i{display:inline-block}.mode-rows .choices button,.mode-rows.orbital .choices button{justify-content:flex-start;padding:7px 10px;gap:10px;min-height:38px}
  .speak{margin-top:12px;padding-top:9px}.speak input:not([type=range],[type=checkbox],[type=color]){font-size:1rem}.speak button{gap:6px;min-height:34px}
@@ -259,6 +279,13 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
  .suggestions{margin-top:5px}.play:not(.solo) #exit{top:auto;bottom:calc(100% - 180px);left:auto;right:16px;transform:none;font-size:.8rem}
  .play .stage:not(.stats-top) .meters{top:39cqh}#toast{bottom:max(72px,env(safe-area-inset-bottom))}
 }
+/* Keep the editor shortcut clear of a second line of readings. */
+@media(max-width:620px) and (min-height:611px){
+ .play:not(.solo) .viewport:has(.stats-top .meters.stacked) #exit{top:185px;bottom:auto}
+}
+@media(max-width:620px) and (min-height:541px) and (max-height:610px){
+ .play:not(.solo) .viewport:has(.meters.stacked) #exit{top:163px;bottom:auto;padding:5px 11px}
+}
 @media(max-width:555px){
  dialog header{padding:12px 12px 12px 16px}#modalBody{padding:15px 16px 20px}
  .importThemes{grid-template-columns:1fr;gap:8px}.importThemes button{display:grid;grid-template-columns:36% 1fr;align-items:center;padding-right:8px}.importThemes img{height:78px;width:100%;grid-row:span 2}.importThemes h3{margin:3px 0 0 12px;align-self:end}.importThemes p{margin:4px 0 2px 12px;align-self:start}.inline .btn{padding:0 8px;font-size:.84rem}
@@ -270,12 +297,14 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
  .stage .workHeading{align-items:flex-start}.ink .headingBox{padding:4px 6px}.stage .location{margin-top:0}
  .stats-left .meters,.stats-right .meters{top:max(82px,calc(47cqh - 62px));max-width:86%;left:14px;right:auto;width:86%}
  .stats-right .meters{left:auto;right:14px}
+ .stage:not(.stats-top) .meters.stacked{top:47cqh;transform:translateY(-100%)}
  .stage .location time{margin:0}
  .stage .location{gap:3px 5px}
  .stage .speak button{min-width:52px}
 }
 @container(max-width:620px) and (max-height:610px){
  .stats-left .meters,.stats-right .meters{top:76px}
+ .stage:not(.stats-top) .meters.stacked{top:76px;transform:none}
 }
 @container(max-width:620px) and (min-height:700px){
  .stage .dialogue{padding:20px 17px 14px}
@@ -283,6 +312,19 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+/* Tall phone canvases: reserve space for the reply and scroll the two variable sections. */
+@container (max-width:480px) and (min-height:680px){
+ .stage .speech{flex-shrink:1;min-height:0}
+ .stage.mode-rows:not(.stats-top) .meters{top:43cqh;transform:translateY(-100%)}
+ .stage.mode-rows .dialogue{max-height:calc(57cqh - max(12px,env(safe-area-inset-bottom)) - 10px);padding-block:14px 10px}
+ .stage.mode-rows .speech{margin-block:7px 10px;max-height:4lh}
+ .stage.mode-rows .choices{max-height:clamp(180px,26cqh,204px)}
+ .stage.mode-rows .choices button{padding-block:6px}
+ .stage.mode-rows .speak{margin-top:8px;padding-top:5px}
+}
+@container (max-width:480px) and (min-height:800px){
+ .stage.mode-rows .speech{max-height:5lh}
+}
 </style>
 </head>
 <body>
@@ -387,48 +429,173 @@ const Engine = (() => {
   const obj=o=>!!o && typeof o==='object' && !Array.isArray(o);
   const copy=o=>JSON.parse(JSON.stringify(o));
   const limit=(n,a,b)=>Math.min(b,Math.max(a,n));
-  const cut=(v,n=100)=>['string','number','boolean'].includes(typeof v)?String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').trim().slice(0,n):'';
-  const get=(o,keys,n)=>{for(const k of keys){const v=cut(o[k],n);if(v)return v}return ''};
-  const array=(o,ks)=>ks.map(k=>o[k]).find(v=>obj(v)||Array.isArray(v))||[];
+  const clean=v=>['string','number','boolean'].includes(typeof v)?String(v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,''):'';
+  const cut=(v,n=100)=>clean(v).trim().slice(0,n);
+  // Editor text may intentionally begin or end with indentation or line breaks.
+  const savedText=(v,n)=>clean(v).slice(0,n);
+  const statNameLimit=160, maxMeters=16, maxChoices=6;
+  // Count Unicode code points here so a label never ends in half an emoji.
+  function statName(text) {
+    return Array.from(cut(text,statNameLimit*2)).slice(0,statNameLimit).join('').trimEnd();
+  }
+  // A number is a 1-based position. A string (even "2") is an exact label.
+  function resolveStat(stats,ref) {
+    if(!Array.isArray(stats))return -1;
+    if(Number.isInteger(ref))return ref>=1&&ref<=Math.min(maxMeters,stats.length)?ref-1:-1;
+    const name=typeof ref==='string'?ref.trim():'';
+    if(!name)return -1;
+    const matches=[];
+    for(let i=0;i<Math.min(maxMeters,stats.length);i++){
+      if(stats[i]?.name===name)matches.push(i+1);
+    }
+    if(matches.length>1)throw Error('状态重名，请明确指定第几条状态（'+matches.join('、')+'）。');
+    return matches.length?matches[0]-1:-1;
+  }
+  // Only field headers are folded. Dictionary keys used as names and all values stay literal.
+  const header=k=>k.toLowerCase().replace(/[\s_-]+/g,'');
+  function columns(record) {
+    const fields=Object.create(null);
+    if(obj(record))for(const k of Object.keys(record)){
+      const name=header(k);
+      if(!own(fields,name)||k===name)fields[name]=record[k];
+    }
+    return fields;
+  }
+  const get=(o,keys,n)=>{for(const k of keys){const v=cut(o[header(k)],n);if(v)return v}return ''};
+  function firstText(sources,keys,n) {
+    for(const fields of sources){
+      const text=get(fields,keys,n);
+      if(text)return text;
+    }
+    return '';
+  }
+  function select(fields,keys,valid) {
+    for(const k of keys){
+      const value=fields[header(k)];
+      if(valid(value))return value;
+    }
+  }
   const list=(raw,defaultItems=[],max=8)=> {
     const a=Array.isArray(raw)?raw:obj(raw)?Object.keys(raw):typeof raw==='string'?raw.split(/[、,，|；;\n]/):[];
-    const out=a.slice(0,max).map(v=>obj(v)?get(v,['name','label','title','text','action','名称','文字','文本','内容'],100):cut(v,100)).filter(Boolean);
+    const out=a.slice(0,max).map(v=>obj(v)?get(columns(v),['name','label','title','text','action','option','choice','optionText','choiceText','itemName','content','名称','文字','文本','内容','选项','物品名'],100):cut(v,100)).filter(Boolean);
     return out.length?out:copy(defaultItems);
   };
-  function statList(raw,defaults) {
-    const items=Array.isArray(raw)?raw:obj(raw)?Object.entries(raw).map(([key,v])=>obj(v)?{...v,name:key}:{name:key,value:v}):[];
+  const nameKeys=['name','key','label','title','statName','statusName','attributeName','displayName','meterName','stat','status','attribute','名称','属性','名字','指标','状态名','状态名称','属性名'];
+  const valueKeys=['value','current','now','val','currentValue','initialValue','statValue','statusValue','attributeValue','数值','值','当前','当前值','初始值'];
+  const maxKeys=['max','maximum','limit','maxValue','maximumValue','upperLimit','上限','最大值','最大'];
+  function statList(raw,defaults,saved) {
+    const items=Array.isArray(raw)?raw:obj(raw)?Object.keys(raw).slice(0,maxMeters).map(key=>obj(raw[key])?{...raw[key],name:key}:{name:key,value:raw[key]}):[];
     const res=[];
-    for(const el of items.slice(0,16)) {
-      const name=obj(el)?get(el,['name','key','label','title','名称','属性','名字','指标'],42):cut(el,42);
+    for(const el of items) {
+      if(res.length===maxMeters)break;
+      const fields=columns(el);
+      // Stored values have already been typed. In particular, "1/3" can be display text.
+      if(saved&&Array.isArray(raw)&&typeof fields.name==='string'&&
+          (typeof fields.value==='string'||Number.isFinite(fields.value))){
+        res.push({name:statName(fields.name),
+          value:typeof fields.value==='string'?savedText(fields.value,72):fields.value,
+          max:Number.isFinite(fields.max)&&fields.max>0?fields.max:100});
+        continue;
+      }
+      const name=statName(obj(el)?get(fields,nameKeys,statNameLimit*2):el);
       if(!name)continue;
-      let value=obj(el)?get(el,['value','current','now','val','数值','值','当前','当前值'],72):'50';
-      let max=obj(el)?get(el,['max','maximum','limit','上限','最大值'],24):'';
+      let value=obj(el)?get(fields,valueKeys,72):'50';
+      let max=obj(el)?get(fields,maxKeys,24):'';
       if(!value) value='0';
       const m=value.match(/^(-?\d+(?:\.\d+)?)\s*[/／]\s*(\d+(?:\.\d+)?)$/);
       if(m){value=m[1];max=m[2]}
       const num=Number(value.replace(/%$/,''));
       const numeric=Number.isFinite(num);
-      res.push({name,value:numeric?num:value,max:numeric&&Number(max)>0&&Number.isFinite(Number(max))?Number(max):100});
+      const ceiling=Number(max);
+      res.push({name,value:numeric?(num||0):value,max:numeric&&ceiling>0&&Number.isFinite(ceiling)?ceiling:100});
     }
     return res.length?res:defaults.map((name,i)=>({name,value:[76,62,35][i]??50,max:100}));
   }
-  const makeDesign=(theme)=>({theme,statsPos:themes[theme].layout,align:'center',mode:'cards',accent:'',statColor:'',titleColor:'',paper:'',paperOpacity:91,shade:15,dialogSize:18,titleSize:33,spacing:1.78,radius:theme==='orbital'?0:theme==='ink'?2:9,border:1,statSize:14,optionSize:15,optionRadius:theme==='orbital'?0:5,showTitle:true,showStats:true,showBag:true,showTime:true,showRecord:true,showGoal:true,strong:false,titleFont:theme==='orbital'?'sans':'serif',dialogFont:theme==='orbital'?'sans':'serif',art:'auto',zoom:100});
+  const choiceSizes=Array.from({length:maxChoices},(_,i)=>'choice'+(i+1)+'Size');
+  const colors=['accent','statColor','titleColor','paper','speakerColor','dialogColor','optionBackground','optionColor',
+    ...Array.from({length:maxMeters},(_,i)=>'meter'+(i+1)+'Color')];
+  // Flat primitives are intentional: the command history compares design values by identity.
+  const defaults=Object.fromEntries([...colors.map(k=>[k,'']),...choiceSizes.map(k=>[k,0])]);
+  const validTheme=t=>typeof t==='string'&&own(themes,t);
+  function makeDesign(theme) {
+    if(!validTheme(theme))theme='tide';
+    return {theme,statsPos:themes[theme].layout,align:'center',mode:'cards',...defaults,
+      paperOpacity:91,shade:15,dialogSize:18,titleSize:33,spacing:1.78,radius:theme==='orbital'?0:theme==='ink'?2:9,
+      border:1,statSize:14,optionSize:15,optionRadius:theme==='orbital'?0:5,
+      showTitle:true,showStats:true,showBag:true,showTime:true,showRecord:true,showGoal:true,strong:false,
+      titleFont:theme==='orbital'?'sans':'serif',dialogFont:theme==='orbital'?'sans':'serif',art:'auto',zoom:100};
+  }
   const bounds={paperOpacity:[40,100],shade:[0,70],dialogSize:[14,26],titleSize:[20,48],statSize:[12,21],optionSize:[13,20],spacing:[1.25,2.1],radius:[0,32],optionRadius:[0,32],border:[0,4],zoom:[100,145]};
   const enums={statsPos:['left','right','top'],align:['left','center','right'],mode:['rows','cards'],dialogFont:['serif','sans'],titleFont:['serif','sans'],art:['auto','tide','orbital','ink']};
   function safeStyle(d,base) {
-    const result={...base};
-    if(!obj(d))return result;
-    for(const key of Object.keys(base)) {
-      if(!own(d,key))continue;
-      const v=d[key];
-      if(own(bounds,key)&&typeof v==='number'&&Number.isFinite(v))result[key]=limit(v,...bounds[key]);
-      else if(typeof base[key]==='boolean'&&typeof v==='boolean')result[key]=v;
-      else if(own(enums,key)&&enums[key].includes(v))result[key]=v;
-      else if(['accent','statColor','titleColor','paper'].includes(key)&&typeof v==='string'&&/^#[\da-fA-F]{6}$/.test(v))result[key]=v;
+    const result=makeDesign(obj(base)&&own(base,'theme')?base.theme:'tide');
+    // Neither a partial legacy base nor imported data may add arbitrary style keys.
+    for(const input of [base,d]){
+      if(!obj(input))continue;
+      for(const key of Object.keys(result)) {
+        if(!own(input,key))continue;
+        const v=input[key];
+        if(own(bounds,key)&&Number.isFinite(v))result[key]=limit(v,...bounds[key]);
+        else if(typeof result[key]==='boolean'&&typeof v==='boolean')result[key]=v;
+        else if(own(enums,key)&&enums[key].includes(v))result[key]=v;
+        else if(colors.includes(key)&&typeof v==='string'&&(v===''||/^#[\da-fA-F]{6}$/.test(v)))result[key]=v;
+        else if(choiceSizes.includes(key)&&Number.isInteger(v)&&(v===0||(v>=bounds.optionSize[0]&&v<=bounds.optionSize[1])))result[key]=v||0;
+      }
     }
     return result;
   }
   function sample(id){return {story:copy(library[id]),design:makeDesign(id),origin:id,signals:[library[id].genre,'示例剧情'],turn:0,log:[]}}
+  // Follow only known card envelopes. Do not walk arbitrary JSON (lore, scripts, etc.).
+  function unpack(record,wrappers=['card','characterCard','角色卡','data','数据','story','故事']) {
+    const fields=Object.create(null);
+    let current=record;
+    for(let depth=0;depth<5&&obj(current);depth++){
+      const layer=columns(current);
+      Object.assign(fields,layer);
+      current=select(layer,wrappers,obj);
+    }
+    return fields;
+  }
+  function cardList(sources,keys,allowText=false) {
+    for(const fields of sources){
+      const value=select(fields,keys,v=>Array.isArray(v)?v.length>0:obj(v)?Object.keys(v).length>0:allowText&&typeof v==='string'&&v.trim());
+      if(value!==undefined)return value;
+    }
+  }
+  const itemKeys=['inventory','items','bag','inventoryItems','背包','道具','物品','行囊'];
+  const choiceKeys=['choices','options','actions','availableChoices','responses','选项','选择','行动','操作','可选行动'];
+  const statKeys=['stats','attributes','status','statuses','variables','statusBar','meters','statistics','initialStats','initialAttributes','characterStats','statusList','状态','属性','状态栏','数值','变量'];
+  const places=['location','place','scene','currentLocation','startingLocation','地点','场景','位置','初始地点'];
+  const times=['time','时间','日期','date','day','currentTime'];
+  const goals=['goal','objective','quest','mission','任务','目标','主线'];
+  const sectionKeys=[...itemKeys,...choiceKeys,...statKeys];
+  const sceneFields=new Set([...places,...times,...goals,...choiceKeys,...itemKeys].map(header));
+  // An initial state may be a scene or a dictionary of meters whose names
+  // happen to be words like "时间". Keep bare meter names and their order intact.
+  function initialState(actors) {
+    const raw=cardList(actors,['initialState','初始状态','state']);
+    const fields=columns(raw);
+    const section=select(fields,sectionKeys,v=>Array.isArray(v)||obj(v)&&!get(columns(v),valueKeys,72));
+    const textScene=obj(raw)&&Object.keys(fields).every(k=>sceneFields.has(k)&&typeof fields[k]==='string'&&!Number.isFinite(Number(fields[k])));
+    return section||textScene?{fields}:{fields:columns(),meters:raw};
+  }
+  function greeting(line,speaker,sources) {
+    let user='';
+    for(const fields of sources){
+      const player=columns(select(fields,['user','player','玩家'],obj));
+      user=get(fields,['userName','playerName','用户名','玩家名','玩家姓名','user','player','玩家'],50)||
+        get(player,['name','displayName','姓名','名字','名称'],50);
+      if(user)break;
+    }
+    const language=firstText(sources,['language','locale','lang','语言'],32);
+    const prose=line.replace(/\{\{\s*(?:user|char)\s*\}\}/gi,'');
+    // Keep the Chinese fallback for short or mixed-language fragments.
+    const english=language?/^(?:en(?:[-_]|$)|english|英文|英语)/i.test(language):
+      !/[\u3400-\u9fff]/.test(prose)&&(prose.match(/[a-z]+/gi)||[]).length>=3;
+    return line.replace(/\{\{\s*(char|user)\s*\}\}/gi,(_,kind)=>
+      kind.toLowerCase()==='char'?speaker:user||(english?'you':'你'));
+  }
+  const storyLimits={title:72,genre:70,speaker:50,role:36,time:45,location:66,description:4200,opening:4200,goal:300};
   function parse(src) {
     let raw=src;
     if(typeof src==='string'){
@@ -437,43 +604,55 @@ const Engine = (() => {
     }
     if(!obj(raw)||!Object.keys(raw).length)throw Error('请导入包含故事设定的 JSON 对象。');
     const saved=raw.format==='muye/1'&&obj(raw.story);
-    const o=saved?raw.story:obj(raw.data)?{...raw,...raw.data}:obj(raw.story)?{...raw,...raw.story}:raw;
-    const first=Array.isArray(o.characters)?o.characters[0]:Array.isArray(o['角色'])?o['角色'][0]:null;
-    const hero=obj(o.character)?o.character:obj(o['角色'])?o['角色']:obj(first)?first:obj(o.protagonist)?o.protagonist:{};
-    const w=obj(o.world)?o.world:obj(o['世界观'])?o['世界观']:{};
-    const title=get(o,['title','作品名','作品名称','标题','书名','world_name','story_title','名称','name','名字','character_name'],72)||get(w,['name','title','名称'],72);
-    const speaker=get(o,['speaker','说话人','char_name','角色名','角色名称','主角','character','角色','name','名字'],50)||get(hero,['name','姓名','角色名','名字'],50)||cut(first,50)||'旁白';
-    const description=[get(o,['description','简介','背景','简介描述','设定','故事','剧情','背景故事','故事背景','故事简介','世界观','世界设定','world','story','summary','setting'],saved?4200:2400),get(o,['scenario','premise','剧情设定','场景描述'],1100),get(w,['description','setting','描述','简介','背景'],800),get(o,['personality','性格'],450),get(hero,['description','role','介绍','身份','描述'],330)].filter(Boolean).join('\n').slice(0,4200);
-    const opening=get(o,['opening','first_mes','first_message','greeting','intro','开场白','开场','初始对话','dialogue','message','第一句话','第一条消息','开场对白'],4200)||get(hero,['opening','first_mes','开场白'],1600);
+    const o=saved?columns(raw.story):unpack(raw);
+    const role=select(o,['character','角色','characters','protagonist','主角','hero','char','speaker','角色列表','人物'],v=>obj(v)||Array.isArray(v)&&v.length);
+    let first=Array.isArray(role)?role[0]:role;
+    let fallbackName='';
+    if(first===o.characters&&obj(first)&&!get(columns(first),['name','characterName','fullName','姓名','名称'],50)){
+      const key=Object.keys(first).find(k=>obj(first[k]));
+      if(key){fallbackName=cut(key,50);first=first[key]}
+    }
+    const hero=unpack(first,['card','characterCard','角色卡','data','数据','profile','基本信息']);
+    const actors=[o,hero];
+    const {fields:initial,meters}=initialState(actors);
+    const sources=[...actors,initial,columns(o.extensions),columns(hero.extensions)];
+    const w=columns(select(o,['world','世界观','世界设定','setting','scene','场景'],obj)||select(hero,['world','世界观','setting'],obj));
+    const title=get(o,['title','作品名','作品名称','标题','书名','storyTitle','workTitle','storyName','worldName','名称','name','名字','characterName','charName'],72)||get(w,['name','title','名称','名字'],72);
+    const speaker=get(o,['speaker','speakerName','说话人','char_name','characterName','角色名','角色名称','主角','character','角色'],50)||
+      get(hero,['name','characterName','charName','displayName','fullName','speaker','姓名','角色名','角色名称','名字','名称'],50)||
+      cut(first,50)||fallbackName||get(o,['name','名字','姓名','displayName','fullName'],50)||'旁白';
+    const description=[get(o,['description','简介','背景','简介描述','设定','故事','剧情','背景故事','故事背景','故事简介','世界观','世界设定','world','story','summary','setting','background','backstory','storyDescription','characterDescription','charDescription','charPersona','persona'],saved?4200:2400),
+      firstText(actors,['scenario','premise','worldScenario','剧情设定','场景描述'],1100),
+      get(w,['description','setting','描述','简介','背景'],800),
+      firstText(actors,['personality','性格'],450),
+      get(hero,['description','characterDescription','charDescription','charPersona','persona','summary','background','backstory','role','介绍','简介','身份','描述','背景'],2400)].filter(Boolean).join('\n').slice(0,4200);
+    const openings=['opening','first_mes','first_message','firstMsg','greeting','charGreeting','characterGreeting','intro','initialMessage','openingLine','openingMessage','开场白','开场','初始对话','dialogue','dialog','message','第一句话','第一条消息','开场对白'];
+    const alternatives=cardList(sources,['alternateGreetings','greetings','备选开场白']);
+    const opening=firstText(actors,openings,4200)||cut(alternatives?.[0],4200);
     if(!saved&&!title&&!description&&!opening&&speaker==='旁白')throw Error('未找到故事字段。可使用 title、description、first_mes 或对应中文字段。');
-    const tags=list(o.tags||o['标签'],[],12).join(' ');
-    const genre=get(o,['genre','type','题材','类型','风格','玩法'],70);
-    const pieces=[[genre+' '+tags,6],[title+' '+get(o,['location','地点','场景']),3],[description,2],[opening,1]];
+    const tags=list(cardList(sources,['tags','标签'],true),[],12).join(' ');
+    const genre=get(o,['genre','type','题材','类型','风格','玩法'],70)||get(hero,['genre','题材'],70);
+    const location=firstText([o,initial,w,hero],places,66)||get(w,['name','名称','名字','title'],66)||get(o,['worldName'],66);
+    const pieces=[[genre+' '+tags,6],[title+' '+location,3],[description,2],[opening,1]];
     const matches=groups.map((g,i)=>{let score=0;const words=new Set();for(const [str,weight] of pieces)for(const m of str.matchAll(patterns[i])){if(!words.has(m[0])){score+=weight;words.add(m[0])}}return {g,score,words:[...words].slice(0,3)}}).sort((a,b)=>b.score-a.score);
     const best=matches[0];
     const group=best.score?best.g:['互动叙事','tide','','专注 默契 进展'.split(' '),['环顾四周','继续交谈','静静等待']];
-    const statsRaw=array(o,['stats','attributes','status','statuses','variables','status_bar','meters','状态','属性','状态栏','数值','变量','初始状态']);
-    const stats=statList(Object.keys(statsRaw).length?statsRaw:array(hero,['stats','status','属性','状态']),group[3]);
-    const inv=list(o.inventory||o.items||o['背包']||o['道具']||o['物品']||hero.inventory,[],24);
-    const choiceSource=o.choices||o.options||o.actions||o['选项']||o['选择']||o['行动']||o['操作'];
-    const choices=list(choiceSource,group[4],6);
+    const roles=['role','characterRole','occupation','profession','角色身份','身份','职业'];
+    const stats=statList(cardList(sources,statKeys)||meters,group[3],saved);
+    const inv=list(cardList(sources,itemKeys,true),[],24);
+    const choices=list(cardList(sources,choiceKeys,true),group[4],maxChoices);
     const line=opening||description||'故事从这里开始。';
-    const dialogue=saved?line:line.replace(/\{\{char\}\}/gi,()=>speaker).replace(/\{\{user\}\}/gi,'你');
-    const story={title:title||speaker+'的故事',genre:genre||group[0],speaker,role:get(o,['role','角色身份','身份','职业'],36)||get(hero,['role','身份','职业'],36)||group[0],
-      time:get(o,['time','时间','日期','date','day'],45)||'序章',location:get(o,['location','place','地点','场景','位置','初始地点'],66)||get(w,['location','地点','name'],66)||group[0],
-      description,opening:cut(dialogue,4200),stats,choices,inventory:inv,goal:get(o,['goal','objective','quest','任务','目标','主线'],300)||description.slice(0,180)||'继续探索。'};
-    const theme=saved&&obj(raw.design)&&typeof raw.design.theme==='string'&&own(themes,raw.design.theme)?raw.design.theme:group[1];
-    // An exported project is already normalized. Preserve intentional blanks
-    // and keep textual fractions distinct from numeric meters.
+    const dialogue=saved?line:greeting(line,speaker,actors);
+    const story={title:title||speaker+'的故事',genre:genre||group[0],speaker,
+      role:firstText(actors,roles,36)||group[0],
+      time:firstText([o,initial,w,hero],times,45)||'序章',location:location||group[0],
+      description,opening:cut(dialogue,4200),stats,choices,inventory:inv,
+      goal:firstText([o,initial,hero],goals,300)||description.slice(0,180)||'继续探索。'};
+    const theme=saved&&obj(raw.design)&&own(raw.design,'theme')&&validTheme(raw.design.theme)?raw.design.theme:group[1];
+    // Don't replace intentionally blank project fields with card defaults.
     if(saved){
-      for(const [k,n] of Object.entries({title:72,speaker:50,location:66,time:45,opening:4200,goal:300,role:36,description:4200,genre:70})){
-        if(typeof o[k]==='string')story[k]=cut(o[k],n);
-      }
-      if(Array.isArray(o.stats)&&o.stats.length){
-        const clean=o.stats.filter(v=>obj(v)&&typeof v.name==='string'&&['number','string'].includes(typeof v.value)).slice(0,16).map(v=>({
-         name:cut(v.name,42),value:typeof v.value==='number'&&Number.isFinite(v.value)?v.value:cut(v.value,72),max:(typeof v.max==='number'&&Number.isFinite(v.max)&&v.max>0)?v.max:100
-        }));
-        if(clean.length)story.stats=clean;
+      for(const [k,n] of Object.entries(storyLimits)){
+        if(typeof o[k]==='string')story[k]=savedText(o[k],n);
       }
     }
     const design=makeDesign(theme);
@@ -487,12 +666,18 @@ const Engine = (() => {
       result.origin=raw.origin;result.story.beats=copy(library[raw.origin].beats);result.story.steps=copy(library[raw.origin].steps);
       result.turn=limit(result.turn,0,3);
     }
-    if(saved&&Array.isArray(raw.log))result.log=raw.log.filter(obj).slice(-40).map(item=>({speaker:cut(item.speaker,50),text:cut(item.text,4200)}));
+    if(saved&&Array.isArray(raw.log))result.log=raw.log.filter(obj).slice(-40).map(item=>({speaker:savedText(item.speaker,50),text:savedText(item.text,4200)}));
     return result;
   }
   function exportJSON(m) {
-    const data=copy(m);delete data.story.beats;delete data.story.steps;delete data.signals;
-    return JSON.stringify({format:'muye/1',...data},null,2);
+    // Stable field order for samples and imported stories. Omit session-only assets and branches.
+    const story={};
+    for(const k of Object.keys(storyLimits))story[k]=m.story[k];
+    story.stats=m.story.stats.map(({name,value,max})=>({name:statName(name),value,max}));
+    story.choices=m.story.choices;
+    story.inventory=m.story.inventory;
+    const design=safeStyle(m.design,makeDesign(m.design?.theme));
+    return JSON.stringify({format:'muye/1',story,design,origin:m.origin,turn:m.turn,log:m.log},null,2);
   }
   function step(m,idx,reply) {
     const next=copy(m),st=next.story,custom=typeof reply==='string'&&cut(reply,4200);
@@ -518,135 +703,501 @@ const Engine = (() => {
     }
     return next;
   }
-  return {themes,library,groups,copy,cut,limit,makeDesign,safeStyle,enums,bounds,parse,sample,exportJSON,step};
+  return {themes,library,groups,copy,cut,limit,makeDesign,safeStyle,enums,bounds,parse,sample,exportJSON,step,statNameLimit,resolveStat};
 })();
 if(typeof module!=='undefined') module.exports=Engine;
 </script>
-<script>/* Constrain every edit to a named parameter. No model HTML or CSS is evaluated. */
+<script>/* Local command grammar. Parse whole clauses before committing a copy of the project. */
 const Commands=(()=>{
- const labels={statsPos:'状态栏位置',align:'对白布局',mode:'选项排列',accent:'强调色',statColor:'状态条颜色',titleColor:'标题颜色',paper:'对白底色',paperOpacity:'对白底色浓度',shade:'画面暗度',dialogSize:'正文字号',titleSize:'标题字号',spacing:'正文行距',radius:'对白圆角',border:'对白边框',statSize:'状态字号',optionSize:'选项字号',optionRadius:'选项圆角',showTitle:'标题',showStats:'状态栏',showBag:'行囊',showTime:'时间',showRecord:'记录',showGoal:'目标',strong:'正文加粗',titleFont:'标题字体',dialogFont:'正文字体',art:'场景图',zoom:'画面缩放',theme:'主题'};
- const colors={'白色':'#ffffff','米白':'#ffefd0','暖白':'#fff1d5','奶白':'#fff5db','暖金':'#e5af5e','香槟':'#eed5a8','金色':'#ffcc61','琥珀':'#ffae49','橙':'#ff914f','朱砂':'#b9422f','红色':'#fa7369','粉':'#ffabc8','樱色':'#ffbed4','紫':'#c0a2ff','青绿':'#80e4be','薄荷':'#69e5bb','绿色':'#73db8a','墨绿':'#174b3d','天蓝':'#83ceff','冰蓝':'#89e4ff','蓝色':'#6cb5ff','青':'#64dfeb','黄色':'#ffdc55','黑色':'#101719','藏蓝':'#13273f','灰色':'#a4a6af','白':'#ffffff','红':'#fa7369','绿':'#73db8a','蓝':'#6cb5ff','金':'#ffcc61'};
+ const labels={
+   statsPos:'状态栏位置',align:'对白布局',mode:'选项排列',accent:'强调色',statColor:'状态条颜色',
+   titleColor:'标题颜色',speakerColor:'角色名颜色',dialogColor:'对白文字颜色',paper:'对白底色',
+   optionBackground:'选项底色',optionColor:'选项字色',paperOpacity:'对白底色浓度',shade:'画面暗度',
+   dialogSize:'正文字号',titleSize:'标题字号',spacing:'正文行距',radius:'对白圆角',border:'对白边框',
+   statSize:'状态字号',optionSize:'选项字号',optionRadius:'选项圆角',showTitle:'标题',showStats:'状态栏',
+   showBag:'行囊',showTime:'时间',showRecord:'记录',showGoal:'目标',strong:'正文加粗',
+   titleFont:'标题字体',dialogFont:'正文字体',art:'场景图',zoom:'画面缩放',theme:'主题'
+ };
+ for(let i=1;i<=6;i++)labels['choice'+i+'Size']='第'+i+'个选项字号';
+ for(let i=1;i<=16;i++)labels['meter'+i+'Color']='第'+i+'条状态填充色';
  const samples=['状态栏移到左边','选项纵向排列','对白框靠右','把标题改成米白色','正文大两号','让背景暗一点','状态条改成薄荷绿','对白框圆角 20','隐藏目标','选项改圆角 18','行距改成 1.9','对白框不透明度 76%'];
- function parseColor(s) {
-   const hex=s.match(/#[\da-f]{6}\b/i);
-   if(hex)return hex[0];
-   const body=s.replace(/对白|台白|旁白|告白|表白|资金|金币|金钱/g,'');
-   const names=Object.keys(colors).filter(k=>body.includes(k)&&(k.length>1||body.endsWith(k)));
-   names.sort((a,b)=>body.indexOf(a)-body.indexOf(b)||b.length-a.length);
-   return colors[names[0]]||'';
+ const colors={
+   白:'#ffffff',纯白:'#ffffff',纯黑:'#000000',米白:'#ffefd0',暖白:'#fff1d5',奶白:'#fff5db',暖金:'#e5af5e',香槟:'#eed5a8',
+   金:'#ffcc61',琥珀:'#ffae49',橙:'#ff914f',朱砂:'#b9422f',红:'#fa7369',粉:'#ffabc8',
+   樱:'#ffbed4',紫:'#c0a2ff',青绿:'#80e4be',薄荷:'#69e5bb',薄荷绿:'#69e5bb',绿:'#73db8a',浅绿:'#80e4be',浅蓝:'#83ceff',浅粉:'#ffbed4',
+   墨绿:'#174b3d',天蓝:'#83ceff',冰蓝:'#89e4ff',蓝:'#6cb5ff',青:'#64dfeb',黄:'#ffdc55',
+   黑:'#101719',藏蓝:'#13273f',深蓝:'#13273f',灰:'#a4a6af',粉红:'#ffabc8',橘:'#ff914f',
+   white:'#ffffff',offwhite:'#ffefd0',warmwhite:'#fff1d5',cream:'#ffefd0',ivory:'#fff5db',
+   warmgold:'#e5af5e',champagne:'#eed5a8',gold:'#ffcc61',golden:'#ffcc61',amber:'#ffae49',
+   orange:'#ff914f',red:'#fa7369',pink:'#ffabc8',rose:'#ffbed4',purple:'#c0a2ff',violet:'#c0a2ff',
+   mint:'#69e5bb',mintgreen:'#69e5bb',green:'#73db8a',darkgreen:'#174b3d',skyblue:'#83ceff',
+   iceblue:'#89e4ff',blue:'#6cb5ff',cyan:'#64dfeb',yellow:'#ffdc55',black:'#101719',
+   navy:'#13273f',navyblue:'#13273f',grey:'#a4a6af',gray:'#a4a6af',teal:'#3ab8aa',silver:'#cbd2d8'
+ };
+ const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
+ function parseColor(value){
+   if(typeof value!=='string')return '';
+   const s=value.trim();
+   if(/^#[\da-f]{6}$/i.test(s))return s;
+   const key=s.toLowerCase().replace(/色$/,'').replace(/([a-z])[- ]+(?=[a-z])/g,'$1');
+   return has(colors,key)?colors[key]:'';
  }
- // Only delimit clauses outside paired quotes. Reject partial literals.
- function clauses(text){
-   const pairs={'「':'」','“':'”','"':'"','『':'』'};
-   const parts=[], stack=[];
-   let start=0;
-   for(let i=0;i<text.length;i++){
-     const ch=text[i];
-     if(stack.length&&ch===stack[stack.length-1]){stack.pop();continue}
-     if(pairs[ch]){stack.push(pairs[ch]);continue}
-     if(/[」”』]/.test(ch))return null;
-     if(stack.length)continue;
-     const n=/[，,；;。\n]/.test(ch)?1:/^(然后|同时|顺便|并且)$/.test(text.slice(i,i+2))?2:0;
-     if(n){parts.push(text.slice(start,i).trim());start=i+n;i+=n-1}
+
+ const bad='请指明要改的对象和属性，例如「角色名改成粉色」「第2个选项字号 18」。修改文案请用引号。';
+ const quoted='\x01', named='\x02';
+ const pairs={'「':'」','“':'”','『':'』','"':'"','‘':'’',"'":"'"};
+ const wordChar=c=>!!c&&/[a-z0-9]/i.test(c);
+ function literal(text,i){
+   const ends=[pairs[text[i]]];
+   let value='';
+   while(++i<text.length){
+     const c=text[i];
+     if(c==='\\'&&['\\',ends[ends.length-1]].includes(text[i+1])){value+=text[++i];continue}
+     if((c==="'"||c==='’')&&wordChar(text[i-1])&&wordChar(text[i+1])){value+=c;continue}
+     if(c===ends[ends.length-1]){
+       ends.pop();
+       if(!ends.length)return {value,end:i};
+     }else if(pairs[c])ends.push(pairs[c]);
+     else if(/[」”』’]/.test(c))return null;
+     value+=c;
    }
-   if(stack.length)return null;
-   parts.push(text.slice(start).trim());
-   return parts.filter(Boolean).slice(0,8);
+   return null;
  }
+ // A stat name is data, even when it contains delimiters, quotes or operators.
+ // Only protect it in subject position. Never turn card content into a regexp.
+ const statLead=/^(?:请|帮我|麻烦|只|仅|就|把|将|让|给|改|修改|调整|设置|设定|更新|状态栏|状态条|状态|属性|指标|数值|读数|名为|的|值|里|中|[：:]|\s|(?:please|only|just|set|make|adjust|change|increase|decrease|reduce|raise|lower|update|the|stat|status|meter|value|of|named)\b)*$/i;
+ function clauses(text,stats){
+   const sorted=stats.map(x=>x.name).filter(Boolean).sort((a,b)=>b.length-a.length);
+   const initials=new Set(sorted.map(n=>n[0]));
+   const parts=[];
+   let body='',name='',strings=[];
+   function finish(){
+     if(body.trim())parts.push({body:body.trim(),name,strings});
+     body='';name='';strings=[];
+   }
+   for(let i=0;i<text.length;i++){
+     const c=text[i];
+     if(!name&&initials.has(c)&&statLead.test(body)){
+       const hit=sorted.find(n=>text.startsWith(n,i));
+       if(hit){
+         const suffix=text.slice(i+hit.length).trimStart();
+         // Leave plain control names and ordinal addresses to the UI grammar.
+         const address=/^(?:第?[零一二三四五六七八九十两\d]+[个条项]?(?:状态|选项)|(?:选项|状态)[零一二三四五六七八九十两\d]+)$/;
+         const reserved=/^(?:标题|作品名|时间|时钟|目标|角色名|名字|状态|状态栏|选项|对白|正文|地点|记录|行囊|背景|title|time|goal|speaker|text|dialogue|choices?|stats?)$/i;
+         const value=/^(?:(?:的)?(?:数值|当前值|值))?\s*(?:[=：:+−-]|(?:改成|设为|设置为|调到|改为|为|调整为|增加|减少|到|to|by)\s*[+-]?\d)/i;
+         const ordinal=/^[零一二三四五六七八九十两\d]+$/.test(hit)&&/(?:状态栏|状态条|状态|属性|读数|指标|数值|stat|meter)\s*$/i.test(body);
+         if(!ordinal&&!address.test(hit)&&(!reserved.test(hit)||value.test(suffix))&&
+            (!suffix||/^[，,；;。\n]|^(?:[+−:=：-]|的|调|设|改|现|当|值|数|剩|增|降|减|加|升|换|变|为|至|到|颜|填|条|进|上限|再|颜色|#|to\b|by\b|value\b|colou?r\b|fill\b)/i.test(suffix))){
+           name=hit;body+=named;i+=hit.length-1;continue;
+         }
+       }
+     }
+     if((c==="'"||c==='’')&&wordChar(text[i-1])){body+=c;continue}
+     if(pairs[c]){
+       const q=literal(text,i);
+       if(!q)return null;
+       strings.push(q.value);body+=quoted;i=q.end;continue;
+     }
+     if(/[」”』’]/.test(c))return null;
+     if(/[，,；;。\n]/.test(c)||c==='.'&&(!text[i+1]||/\s/.test(text[i+1]))){finish();continue}
+     const join=text.slice(i,i+12).match(/^(?:然后|同时|顺便|并且|接着|(?:and then|then|and)\b)/i);
+     if(join&&(!wordChar(c)||/\s/.test(text[i-1]||''))){finish();i+=join[0].length-1;continue}
+     body+=c;
+   }
+   finish();
+   return parts;
+ }
+
+ // Translate a closed vocabulary outside protected literals. Leave unknown words
+ // present so an unsupported subject cannot turn into a continuation.
+ const words={
+   please:'请',only:'只',just:'只',all:'所有',the:'',it:'它',them:'它',set:'设置',adjust:'调整',update:'修改',
+   change:'改',make:'让',turn:'让',use:'使用',switch:'切换',to:'为',as:'为',by:'',at:'为',
+   replace:'替换',with:'为',rename:'改名',hide:'隐藏',show:'显示',remove:'移除',move:'移动',
+   title:'标题',heading:'标题',headline:'标题',speaker:'角色名',character:'角色',name:'名字',
+   dialogue:'对白',dialog:'对白',speech:'正文',body:'正文',box:'框',panel:'面板',
+   text:'文字',font:'字体',size:'大小',colours:'颜色',colors:'颜色',colour:'颜色',color:'颜色',
+   choices:'选项',choice:'选项',options:'选项',option:'选项',button:'按钮',buttons:'按钮',
+   stats:'状态',stat:'状态',status:'状态',meter:'状态条',meters:'状态条',bar:'条',bars:'条',
+   value:'数值',fill:'填充',accent:'强调色',background:'背景',backdrop:'背景',bg:'背景',
+   time:'时间',clock:'时钟',goal:'目标',inventory:'行囊',history:'记录',log:'记录',location:'地点',
+   first:'第一',second:'第二',third:'第三',fourth:'第四',fifth:'第五',sixth:'第六',
+   one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',larger:'更大',bigger:'更大',
+   smaller:'更小',enlarge:'放大',shrink:'缩小',increase:'增加',raise:'增加',decrease:'减少',
+   lower:'减少',reduce:'减少',add:'增加',darker:'更暗',darken:'加深',lighter:'更亮',
+   brighter:'更亮',brighten:'提亮',more:'更',again:'再',slightly:'稍微',pixels:'像素',pixel:'像素',
+   left:'左边',right:'右边',top:'顶部',center:'居中',centre:'居中',stack:'纵排',bold:'加粗',
+   opacity:'不透明度',transparency:'透明度',radius:'圆角',border:'边框',zoom:'缩放'
+ };
+ function normalize(s){
+   return s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
+     .replace(/[！!]+$/,'').replace(/吧$/,'').replace(/％/g,'%').replace(/−/g,'-')
+     .replace(/\b((?:font[- ]?|background |text )?(?:size|colou?r))\s+of\s+(?:the\s+)?([a-z 0-9#'’]+?)(?=\s+(?:by|to|at)\b|$)/gi,'$2 $1')
+     .replace(/\ba (?:little|bit)\b/gi,'稍微')
+     .replace(/\b(?:can|could|would) you\b/gi,'请').replace(/\b(?:do not|don't|don’t|never)\b/gi,'别')
+     .replace(/\b(?:character|speaker)(?:['’]s)?\s+name\b/gi,'角色名')
+     .replace(/\b(?:dialogue|dialog|speaker|title|option|choice)['’]s\b/gi,t=>t.slice(0,-2))
+     .replace(/\b(?:line height|line spacing)\b/gi,'行距').replace(/\bfont[- ]size\b/gi,'字号')
+     .replace(/\b(?:dark|light|mint|sky|ice|warm|navy|off)[- ](?:blue|green|white|gold)\b/gi,t=>t.replace(/[- ]/,''))
+     .replace(/\b(\d+)(?:st|nd|rd|th)\b/gi,'第$1')
+     .replace(/#[a-z\d]+|[a-z]+/gi,word=>!has(words,word.toLowerCase())?word:words[word.toLowerCase()])
+     .replace(/\s+/g,'').replace(/^(?:请|帮我|麻烦|只|仅|就|能不能|能否|可以帮我)+/,'').replace(/^取消隐藏/,'显示').replace(/其它/g,'其他')
+     .replace(/(?:请)?(?:不要|别|不)(?:动|变|修改|改变|改)(?:其他|其余|别的)(?:地方|部分|内容)?$/,'')
+     .replace(/(?:其他|其余|别的)(?:地方|部分|内容)?(?:不要动|不要变|不变|不动|保持不变|别动|别变)$/,'');
+ }
+ const digits='零一二三四五六七八九';
+ function numeral(raw){
+   const s=raw.replace(/两/g,'二');
+   if(/^\d+(?:\.\d+)?$/.test(s))return Number(s);
+   if(/^[一二三四五六七八九]?十[一二三四五六七八九]?$/.test(s)){
+     const [a,b]=s.split('十');
+     return (a?digits.indexOf(a):1)*10+(b?digits.indexOf(b):0);
+   }
+   return s.length===1&&digits.includes(s)?digits.indexOf(s):NaN;
+ }
+ const fields={title:['title',72,'作品标题'],speaker:['speaker',50,'角色名'],dialog:['opening',4200,'对白'],
+   panel:['opening',4200,'对白'],location:['location',66,'地点'],time:['time',45,'时间'],goal:['goal',300,'目标']};
+ const switches={stats:'showStats',title:'showTitle',bag:'showBag',time:'showTime',record:'showRecord',goal:'showGoal'};
+ const sizes={stats:'statSize',title:'titleSize',option:'optionSize',dialog:'dialogSize',panel:'dialogSize'};
+ const selectors=[
+   ['speaker',/^(?:角色(?:的)?(?:姓名|名字|名称|名)|说话人(?:的)?(?:姓名|名字|名称|名)|姓名|名字|发言人|说话人)/],
+   ['title',/^(?:标题|作品名|题名|书名)/],
+   ['stats',/^(?:全部|所有|全体)?(?:状态面板|状态读数|状态栏|状态条|状态值|状态|进度条|仪表盘|仪表|数值|属性条|属性|血条|指标|读数|面板|HUD)/i],
+   ['option',/^(?:所有|全部)?(?:选项按钮|选项框|选项|分支|选择框|选择|行动按钮|行动|按钮)/],
+   ['panel',/^(?:(?:对白|对话|台词|剧情|文本)(?:内容框|气泡|框|面板)|气泡|内容框)/],
+   ['dialog',/^(?:对白|对话|台词|正文|文字|文本)/],
+   ['bg',/^(?:背景图|背景|底图|画面|场景图|插图|插画)/],
+   ['accent',/^(?:强调色?|主题色|主色调?|点缀色?|高亮色?)/],
+   ['bag',/^(?:行囊|背包|道具|物品)/],['time',/^(?:时间|时钟|时刻)/],
+   ['record',/^(?:历史记录|历史|记录|回顾)/],['goal',/^(?:任务|目标)/],['location',/^(?:当前地点|地点)/]
+ ];
+ const beforeIndex=/^(?:第|#)?([零一二三四五六七八九十两\d]+)(?:个|条|项|号)?(选项按钮|选项|选择|分支|行动按钮|行动|按钮|状态条|状态值|状态栏|状态|属性|指标|读数|数值|进度条|血条)/;
+ const afterIndex=/^(选项按钮|选项|选择|分支|行动按钮|行动|按钮|状态条|状态值|状态栏|状态|属性|指标|读数|数值|进度条|血条)(?:(?:中|里)的?|的)?(?:第|#(?![\da-fA-F]{6}$))?([零一二三四五六七八九十两\d]+)(?:个|条|项|号)?/;
+ function indexed(s,story){
+   // 一列 / 一行 describe a layout rather than an option number.
+   if(/^(?:选项按钮|选项|选择|分支|行动按钮|行动|按钮)一(?:行|排|列)/.test(s))return null;
+   const a=s.match(beforeIndex),m=a||s.match(afterIndex);
+   if(!m)return null;
+   const n=numeral(m[a?1:2]),choice=/选|按钮|分支|行动/.test(m[a?2:1]);
+   const limit=choice?Math.min(6,story.choices.length):Math.min(16,story.stats.length);
+   if(!Number.isInteger(n)||n<1||n>limit||/^\.\d/.test(s.slice(m[0].length)))return {error:'请用现有'+(choice?'选项':'状态')+'的序号（从 1 开始）。'};
+   return {id:(choice?'choice':'meter')+n,rest:s.slice(m[0].length)};
+ }
+
+ // Resolve a single subject. A quoted control cannot introduce an operation.
+ function subject(s,part,story){
+   const marker=s.match(/^(?:(?:状态栏|状态条|状态|属性|指标|读数|数值)(?:中|里)?的?(?:名为)?[：:]?)?([\x01\x02])/);
+   if(marker){
+     const name=marker[1]===named?part.name:part.strings.shift();
+     const rest=s.slice(marker[0].length);
+     const address=marker[0]===quoted&&indexed(name.replace(/\s+/g,''),story);
+     if(address&&address.rest==='')return {id:address.id,rest};
+     const control=selectors.find(([,re])=>name.match(re)?.[0]===name);
+     if(control&&/^按钮/.test(rest))return {id:control[0],rest};
+     let idx;
+     try {idx=Engine.resolveStat(story.stats,name)}
+     catch(e){return {error:e.message}}
+     if(idx>=0)return {id:'meter'+(idx+1),rest};
+     if(marker[0]!==quoted)return {error:'没有找到这个状态，请核对完整名称或指定序号。'};
+     if(!control)return {error:'请使用完整状态名或已有控件名。'};
+     return {id:control[0],rest};
+   }
+   const address=indexed(s,story);
+   if(address)return address;
+   for(const [id,re] of selectors){
+     const m=s.match(re);
+     if(m)return {id,rest:s.slice(m[0].length)};
+   }
+   return {id:'',rest:s};
+ }
+ function changeValue(bar,rest,verb){
+   const m=rest.match(/^(?:(?:当前|剩余)?数值|当前值|值|读数)?(?:的)?(?:再|继续|也)?(设置为|设置成|设为|设成|调到|调至|调成|调整到|调整至|调整为|调整成|调为|定为|更改为|修改为|改为|改成|改到|换成|变为|变成|加到|增至|升至|减到|降到|降至|剩下|到|为|至|[=：:]|增加|减少|提升|降低|加|减|[+-])?([+-]?(?:\d+(?:\.\d+)?|\.\d+))(%?)(?:[/／](\d+(?:\.\d+)?))?$/);
+   if(!m)return false;
+   const [,op,raw,percent,denominator]=m;
+   if(!op&&!/^(设置|调整|修改|改|增加|减少)$/.test(verb))return false;
+   const max=denominator?Number(denominator):bar.max;
+   const amount=Number(raw)*(percent?max/100:1);
+   const direction=op||verb;
+   const relative=/^(增加|减少|提升|降低|加|减|[+-])$/.test(direction);
+   if(!(max>0)||!Number.isFinite(max)||!Number.isFinite(amount)||percent&&denominator||
+      relative&&(typeof bar.value!=='number'||/^[+-]/.test(raw)))return false;
+   const value=relative?bar.value+(/减|降低|-/.test(direction)?-amount:amount):amount;
+   if(!Number.isFinite(value))return false;
+   bar.value=Engine.limit(value,0,max);bar.max=max;
+   return true;
+ }
+ const setter=/^(?:(?:调整|调|切换|更改|修改|设置|设定|设|改|换|变|定)(?:为|成|到|至)|设置|改用|使用|改|用|为|到|至|[=：:])/;
+ const replacement=/^(?:(?:的)?(?:文字|文本|内容|文案|名称|字样|标签))?(?:(?:改写|修改|更改|调整|设置|替换|设定|改名|改|换|设|写|变)(?:成|为)|改叫|叫|改作|为|[=：:])\x01$/;
+ const hide=/^(?:隐藏|关掉|关闭|关了|移除|不显示|不要显示|取消显示|收起来|收起|去掉)$/;
+ const show=/^(?:显示|展开|打开|恢复|放回|加上)$/;
+ const theme=/^(?:(?:把|将|让|给)?(背景图|场景图|背景|底图|插图|插画|主题|皮肤|风格))?(切换到|切换至|切换为|切换成|切换|换成|换为|改用|改成|改为|设为|设置为|换套|使用|换|为|用)?(雾港手记|雾港|航海|星环终端|星环|终端|科幻|水墨|国风|远山行卷|远山|青绿山水|武侠)(?:的)?(主题|风格|皮肤|背景|插画|底图)?$/;
+ function preset(m,s){
+   if(/^(重置样式|恢复默认(?:值|样式)?|还原主题|重置主题|全部还原)$/.test(s)){
+     m.design=Engine.makeDesign(m.design.theme);return '';
+   }
+   const match=s.match(theme);
+   if(!match||!(match[1]||match[2]||match[4]))return null;
+   const id=/雾港|航海/.test(match[3])?'tide':/星环|终端|科幻/.test(match[3])?'orbital':'ink';
+   if(/背景|底图|场景图|插图|插画/.test(s)){
+     m.design.art=id;
+     delete m.imageKey;
+     return 'bg';
+   }
+   if(id!==m.design.theme){
+     const old=m.design,d=Engine.makeDesign(id);
+     for(const key of [...Object.values(switches),'art'])d[key]=old[key];
+     if(m.story.stats.length>3)d.statsPos='top';
+     if(m.story.choices.length>3||m.story.choices.some(x=>x.length>18))d.mode='rows';
+     m.design=d;
+   }
+   return '';
+ }
+
+ // Parse only the value following a color property, not arbitrary text containing 白 or 金.
+ function colorChange(id,rest){
+   // Consume adjacent descriptions of this surface only. A different control,
+   // a layout word or a conjunction remains in the input and fails the exact match.
+   const dialog=id==='dialog'||id==='panel';
+   const option=id==='option'||id==='optionText'||id==='optionBg';
+   let tail=rest;
+   if(option)tail=tail.replace(/^(?:选项按钮|选项|按钮)的?(?=文字|文本|文案|字体|字色|背景|底色)/,'');
+   if(dialog)tail=tail.replace(/^(?:区域|区)(?:里|内|中)?的?/,'');
+   const words=dialog?/^(?:正文|台词|对白|对话|文本|文字|字体|内容|文案)的?/:
+     /^(?:文字|文本|字体|内容|文案)的?/;
+   let ink=false;
+   while(words.test(tail)){
+     ink=true;
+     tail=tail.replace(words,'');
+   }
+   if(tail.startsWith('字色')){ink=true;tail=tail.slice(2)}
+   const fill=ink?'':tail.match(/^(?:背景|底部|底色|填充|条形色|条色)的?/)?.[0]||'';
+   tail=tail.slice(fill.length).replace(/^(?:颜色|色彩|色)/,'');
+   const field=tail!==rest;
+   const arg=tail.replace(/^(?:再|继续|也)/,'').replace(setter,'');
+   const reset=/^(?:默认|默认色|恢复默认|继承|还原|重置)$/.test(arg);
+   const color=parseColor(arg);
+   if(!color&&!(reset&&field))return null;
+   let key,focus=id;
+   if(id==='speaker'&&!fill)key='speakerColor';
+   else if(id==='title'&&!fill)key='titleColor';
+   else if(id==='accent'&&!fill&&!ink)key='accent';
+   else if(id==='dialog'||id==='panel'){
+     const panel=fill||id==='panel'&&!ink;
+     key=panel?'paper':'dialogColor';focus=panel?'panel':'dialog';
+   }else if(id==='stats'||/^meter\d+$/.test(id)){
+     if(ink||/^(?:底|背景)/.test(fill))return null;
+     key=id==='stats'?'statColor':id+'Color';
+   }else if(option){
+     if(!field&&id==='option')return null;
+     const bg=fill||!ink&&id==='optionBg';
+     key=bg?'optionBackground':'optionColor';focus=bg?'optionBg':'optionText';
+   }
+   return key?{key,value:color,focus}:null;
+ }
+
+ // Separate an absolute value (到/为) from an increment. Omitted values use
+ // the control's normal step, never digits from a name, index or hex code.
+ function amount(text,base,unit=1,kind='size'){
+   const raw=text.replace(/^(?:再|继续|稍微|稍|更|有点|也)+/,'');
+   if(/^[+-]$/.test(raw))return null;
+   const m=raw.match(/^(放大|缩小|增大|减小|加大|调大|调小|加宽|调高|调低|变大|变小|增高|加粗|增加|减少|提高|降低|升高|下降|加深|加亮|提亮|调暗|调亮|变暗|变亮|拉近|拉远|放宽|缩短|加|减|变细|宽|窄|深|浅|粗|细|高|低|亮|暗|大|小|短|紧|松|长|[+-])?((?:设置|设定|设|调|调整|改|变|换|修改|更改|定)(?:为|成|到|至)|设置|增至|降至|到|为|至|[=:：])?(\d+(?:\.\d+)?|\.\d+|[零一二三四五六七八九十两]+)?(号字|个像素|像素|号|级|px|%|点|些)?(更大|更小|更亮|更暗)?$/i);
+   if(!m)return null;
+   const [,prefix,absolute,value,suffix,postfix]=m;
+   if((absolute&&!value)||(!value&&!prefix&&!postfix)||prefix&&postfix)return null;
+   const action=prefix||postfix||'';
+   const implicit=!value||value==='一'&&/^(?:点|些)$/.test(suffix);
+   if(implicit&&!action||suffix==='%'&&!['shade','opacity','transparency','zoom'].includes(kind))return null;
+   if(!value&&suffix&&!/^(?:点|些)$/.test(suffix))return null;
+   const delta=action&&!absolute;
+   let n=implicit?unit:numeral(value);
+   if(!Number.isFinite(n))return null;
+   if(!delta&&['opacity','transparency'].includes(kind)&&n<=1&&suffix!=='%')n*=100;
+   if(!delta)return kind==='transparency'?100-n:n;
+   if(kind==='size'&&!/大|小|增|减|加|[+-]/.test(action))return null;
+   const down=kind==='shade'?/亮|浅|减少|降低|减|下降|-/.test(action):/小|窄|低|细|浅|减|短|紧|下降|拉远|-/.test(action);
+   // Increasing transparency decreases opacity.
+   const subtract=kind==='transparency'?!down:down;
+   return Math.round((base+(subtract?-n:n))*1000)/1000;
+ }
+ function numericChange(id,s,d){
+   const value=(key,text,unit=1,kind='',base=d[key])=>{
+     const v=amount(text,base,unit,kind);
+     return v===null?null:{key,value:v};
+   };
+   const dialog=id==='dialog'||id==='panel';
+   const option=id==='option';
+   if(dialog&&/^(?:正文|文字)?行[距高]/.test(s))
+     return value('spacing',s.replace(/^(?:正文|文字)?行[距高]/,''),0.1,'spacing');
+   if(dialog&&/^(?:(?:底色|背景色?)的?)?(?:不透明度?|透明度?|浓度|不透|底色深|底色浅)/.test(s)){
+     const m=s.match(/^(?:(?:底色|背景色?)的?)?(不透明度?|透明度?|浓度|不透|底色|底色深|底色浅)/);
+     let v=s.slice(m[0].length);
+     if(m[1]==='底色'&&!v)v=m[0].includes('浅')?'浅':'深';
+     if(/^(?:再)?(?:一点|一些|点|些)$/.test(v))v='增加';
+     return value('paperOpacity',v,8,m[1].startsWith('透明')?'transparency':'opacity');
+   }
+   if((dialog||option)&&/^(?:(?:取消|去掉|移除|无|不要|改|改成|设为)?(?:圆角|直角|胶囊|圆润|圆一点|圆一些|圆些))/.test(s)){
+     const key=option?'optionRadius':'radius';
+     if(/^(?:(?:改成|设为|改)?直角|(?:无|取消|去掉|移除|不要)圆角)$/.test(s))return {key,value:0};
+     if(/^(?:改成|改|设为)?胶囊$/.test(s))return {key,value:30};
+     if(/^圆润?(?:一点|一些|些)?$/.test(s))return {key,value:d[key]+5};
+     return value(key,s.replace(/^(?:改|改成|设为)?圆角(?:半径)?/,''),5,'radius');
+   }
+   if(dialog&&/^(?:边框|描边)/.test(s)){
+     const arg=s.replace(/^(?:边框|描边)(?:宽度|粗细|厚度)?/,'');
+     if(/^(?:取消|移除|去掉|关掉|关闭|隐藏|删除)$/.test(arg))return {key:'border',value:0};
+     return value('border',arg,1,'border');
+   }
+   if(id==='bg'){
+     if(/暗|亮|遮罩|深|浅|明|淡/.test(s)){
+       const arg=s.replace(/^(?:背景)?(?:暗度|遮罩(?:浓度|强度|不透明度)?|亮度)/,'').replace('明','亮').replace('淡','浅');
+       return value('shade',arg,8,'shade');
+     }
+     if(/缩放|放大|缩小|拉近|拉远|大|小/.test(s))
+       return value('zoom',s.replace(/^缩放(?:比例)?/,''),10,'zoom');
+   }
+   const choice=/^choice\d+$/.test(id);
+   if(!choice&&!has(sizes,id))return null;
+   const key=choice?id+'Size':sizes[id];
+   const arg=s.replace(/^(?:文字|文本|正文|文案)的?/,'').replace(/^(?:字体大小|字号|大小|字的?大小|字体|字)/,'');
+   if(choice&&/^(?:恢复默认|恢复继承|继承|重置|默认)$/.test(arg.replace(setter,'')))return {key,value:0};
+   if(arg===s&&!/大|小|[+-]|增加|减少|像素|px|号字/i.test(s))return null;
+   const result=value(key,arg,id==='title'?3:1,'size',choice?d[key]||d.optionSize:d[key]);
+   if(choice&&result){
+     if(!Number.isInteger(result.value))return null;
+     const explicit=/^(?:\d+(?:\.\d+)?|[零一二三四五六七八九十两]+)(?:px|像素|号)?$/i.test(arg.replace(setter,''));
+     const [low,high]=Engine.bounds.optionSize;
+     if(explicit&&result.value!==0&&(result.value<low||result.value>high))return null;
+     if(!explicit)result.value=Engine.limit(result.value,low,high);
+   }
+   return result;
+ }
+
+ function styleChange(id,rest,verb,d){
+   const target=/^option(?:Text|Bg)$/.test(id)?'option':id;
+   const dialog=target==='dialog'||target==='panel';
+   let text=rest.replace(/^的/,'');
+   if(dialog)text=text.replace(/^(?:里|内(?!容)|中)的?/,'').replace(/^内容的(?=行距|行高|字号|字体|文字|字色)/,'');
+   if(/^meter\d+$/.test(id))text=text.replace(/^(?:状态条|进度条|填充条|条)的?/,'');
+   const sw=text.replace(/^(?:按钮|图标|控件)(?:的)?/,'')||verb;
+   if(has(switches,target)&&(hide.test(sw)||show.test(sw)))
+     return {key:switches[target],value:show.test(sw)};
+   if(hide.test(verb)||show.test(verb)||/^(?:取消|删除)$/.test(verb)){
+     if(dialog&&/^(?:边框|描边)$/.test(text))return {key:'border',value:show.test(verb)?Math.max(1,d.border):0};
+     if(dialog&&/^(?:加粗|粗体)$/.test(text))return {key:'strong',value:show.test(verb)};
+     if((dialog||target==='option')&&text==='圆角'&&!show.test(verb))
+       return {key:dialog?'radius':'optionRadius',value:0};
+     return null;
+   }
+   const color=colorChange(id,text);
+   if(color)return color;
+   const plain=text.replace(setter,'');
+   if((dialog||target==='title')&&/^(?:文字|文本)?(?:字体)?(?:设置为|设为|改成|改为|换成|用)?(?:黑体|无衬线(?:字体)?|现代字体|宋体|楷体|明体|衬线(?:字体)?)$/.test(plain)){
+     return {key:target==='title'?'titleFont':'dialogFont',value:/黑体|无衬线|现代字体/.test(plain)?'sans':'serif'};
+   }
+   if(dialog&&/^(?:字体|文字)?(?:加粗|加重|粗体|粗一点|变细|细体|取消加粗|取消粗体)$/.test(plain))
+     return {key:'strong',value:!/细|取消/.test(plain)};
+   if(target==='stats'||dialog){
+     const move=plain.replace(/^置顶$/,'顶部').match(/^(?:(?:位置|布局)(?:改为|设为)?)?(?:再|继续)?(?:移到|移至|移去|移动到|移动至|放在|放到|放置在|放|挪到|挪去|向|往|靠|靠近|在|移动)?(?:画面|屏幕|舞台)?(左边?|右边?|左侧|右侧|顶|顶端|顶部|上方|上面|上边|上移|横向状态|中间|中置|居中|中央)(?:放置|移动|挪|移|放|对齐)?(?:一点|一些)?$/);
+     if(move){
+       const place=move[1],pos=/左/.test(place)?'left':/右/.test(place)?'right':/中/.test(place)?'center':'top';
+       if(target==='stats'&&pos!=='center')return {key:'statsPos',value:pos};
+       if(dialog&&pos!=='top')return {key:'align',value:pos};
+     }
+   }
+   if(target==='option'){
+     const layout=plain||verb;
+     if(/^(?:排成|排为|改成|按|变为)?(?:竖|垂直|纵|一列|列|每行一|堆叠|上下|一行一个)(?:向|直|着)?(?:排|排列|堆叠|个)?$/.test(layout))
+       return {key:'mode',value:'rows'};
+     if(/^(?:排成|排为|改成|按|变为)?(?:一排|横|并列|并排|一行|同行)(?:向|着)?(?:排|排列)?$/.test(layout))
+       return {key:'mode',value:'cards'};
+   }
+   // Leading verbs carry direction in e.g. "Increase the font size by 2".
+   let arg=text;
+   if(/^(?:放大|缩小|增加|减少|加深|提亮)$/.test(verb)){
+     arg=text.replace(/^((?:文字|正文|文本)?(?:字号|字体大小|大小|字体|行距|行高|圆角|不透明度|透明度|边框|遮罩|暗度|缩放)?)/,'$1'+verb);
+   }else if(/^(?:设置|调整|改|修改)$/.test(verb)&&/^\d+(?:\.\d+)?(?:像素|px)?$/i.test(text)){
+     arg='字号'+text;
+   }
+   return numericChange(target,arg,d);
+ }
+
+ const intro=/^(?:把|将|让|给|设置|设定|调整|更新|修改|更改|改名|改变|改|替换|使用|隐藏|关闭|关掉|移除|不要显示|取消显示|不显示|收起来|收起|去掉|显示|展开|打开|恢复|放回|加上|取消|删除|放大|缩小|增加|减少|加深|提亮|移动|纵排)/;
  function edit(state,text,last=''){
-   if(typeof text!=='string')return {error:'请输入文字指令。'};
-   let next=Engine.copy(state),d=next.design,st=next.story,note='',target=last,seen=false;
-   const patch=(key,val)=>{d[key]=val;seen=true};
-   const say=(key,val)=>{st[key]=Engine.cut(val,({title:72,speaker:50,location:66,time:45,goal:300,opening:4200})[key]);note=({title:'作品标题',speaker:'角色名',opening:'对白',location:'地点',time:'时间',goal:'目标'})[key];seen=true};
+   if(typeof text!=='string'||!text.trim())return {error:'请输入文字指令。'};
    const all=text.trim();
-   if(/^(撤(回|销|消)|退回|返回上一步|上一步|undo|重做|前进|redo)(上一步|刚才的修改|一次)?[。！!]?$/i.test(all))return {action:/重做|前进|redo/i.test(all)?'redo':'undo'};
-   const parts=clauses(all);
+   if(all.length>8192||/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(all))return {error:'请缩短指令并检查不可见字符。'};
+   if(/^(撤(回|销|消)|退回|返回上一步|上一步|undo|重做|前进|redo)(上一步|刚才的修改|一次)?[。！!]?$/i.test(all))
+     return {action:/重做|前进|redo/i.test(all)?'redo':'undo'};
+   const parts=clauses(all,state.story.stats);
    if(!parts)return {error:'请检查引号是否成对。'};
-   for(let s of parts){
-     if(/^(保持|别改|不要(?:改|更改|修改|隐藏|关|去掉|移除|调整))/.test(s))continue;
-     const quoted=s.match(/(?:把|将)?(标题|作品名|角色名|当前地点|地点|时间|目标|对白|正文|台词|名字)(?:的内容|的文字)?(?:改成|换成|改为|设为|写成|改叫|叫|[：:])\s*[「“"『]([\s\S]+)[」”"』]$/);
-     if(quoted){say(({'作品名':'title','标题':'title','角色名':'speaker','名字':'speaker','地点':'location','当前地点':'location','时间':'time','目标':'goal','对白':'opening','正文':'opening','台词':'opening'})[quoted[1]],quoted[2]);continue}
-     s=s.replace(/(?:请)?(?:不要|别)(?:动|修改|改)(?:其他|其余|别的)(?:部分)?$/,'').trim();
-     if(!s||/[「“"『]/.test(s)||/(其他|其余|别的).*(不要|不改|不变|不动|保持)|不要(?:修改|改|更改|隐藏|关闭|去掉|调整)|别(?:改|隐藏|关闭|移除|调整)|保持不变/.test(s))continue;
-     if(/(主题|换成|切换|风格|皮肤|换套|改用)/.test(s)&&/(雾港|航海|星环|终端|科幻|水墨|国风|远山|青绿山水|武侠)/.test(s)){
-       const id=/雾港|航海/.test(s)?'tide':/星环|终端|科幻/.test(s)?'orbital':'ink';
-       if(/底图|背景|场景图|插画|插图/.test(s))patch('art',id);
-       else if(!/标题|状态|选项|对白|台词|正文|按钮|文字|字体/.test(s)){next.design=Engine.makeDesign(id);d=next.design;seen=true;target='';}
+   if(parts.length>8)return {error:'请一次最多调整 8 项。'};
+   const next=Engine.copy(state),st=next.story,notes=new Set();
+   let target=typeof last==='string'?last:'',seen=false;
+   for(const part of parts){
+     if((part.body.match(/#(?:\s*[\da-f]){6}/gi)||[]).some(token=>/\s/.test(token)))
+       return {error:'请用连续六位十六进制色值，例如 #35D497。'};
+     let s=normalize(part.body);
+     if(!s)continue;
+     if(/^(?:保持|保留|维持|别|不必|不用|不要(?!显示)|禁止|取消修改)|(?:保持原样|不动|不改|不变|别动|别改|别变|不要(?:动|改|变|调|隐藏|关闭|移除|换|更改|修改))/.test(s)){
+       // A guard is never an edit or a new focus.
+       if(!seen)target='';
        continue;
      }
-     if(/^(重置样式|恢复默认|还原主题|重置主题|全部还原)/.test(s)){
-       next.design=Engine.makeDesign(d.theme);d=next.design;target='';seen=true;continue;
+     if(/^(?:有点|稍微|稍|再|继续|更)?(?:改成|变成|换成)?$/.test(s))return {error:bad};
+     const themeTarget=preset(next,s);
+     if(themeTarget!==null){target=themeTarget;seen=true;continue}
+     const verb=/^(?:改成|改为|改变为|修改为|设置为|设置成|调整为|调整到)/.test(s)?'':s.match(intro)?.[0]||'';
+     if(verb===s)return {error:bad};
+     s=s.slice(verb.length).replace(/^它/,'');
+     const found=subject(s,part,st);
+     if(found.error)return {error:found.error};
+     let {id,rest}=found;
+     rest=rest.replace(/^的/,'');
+     if(!id){
+       if(/^(?:行距|行高)/.test(rest)&&!/^再/.test(rest))id='dialog';
+       else id=target;
+       if(!id&&/^(?:圆角|直角|行距|行高|字号|字体|边框|描边|加粗|不透明度|透明度)/.test(rest))id='dialog';
+       if(!id)return {error:bad};
      }
-     const bar=st.stats.filter(b=>b.name&&s.includes(b.name)).sort((a,b)=>b.name.length-a.name.length)[0];
-     const useColor=parseColor(bar?s.replace(bar.name,''):s);
-     const vn=s.match(/(?:为|至|加到|调到|设成|设置成|变成|降到|增至|剩下|改成|[=：:]|到|增加|减少|\+|-)\s*(-?\d+(?:\.\d+)?)(?:\s*[/／]\s*(\d+))?/);
-     if(bar&&vn&&!useColor&&!/字号|大小|字体|行距|圆角|透明/.test(s)){
-       const base=Number(bar.value)||0, amount=Number(vn[1]), max=vn[2]?Number(vn[2]):bar.max;
-       if(!Number.isFinite(amount)||!Number.isFinite(max)||max<=0)continue;
-       const value=/增加|\+/.test(vn[0])?base+amount:/减少|^-\s*\d/.test(vn[0])?base-amount:amount;
-       bar.max=max;
-       bar.value=Engine.limit(value,0,max);
-       note=bar.name+'数值';seen=true;continue;
+     const choice=/^choice([1-6])$/.exec(id),meter=/^meter([1-9]|1[0-6])$/.exec(id);
+     if(choice&&Number(choice[1])>st.choices.length||meter&&Number(meter[1])>st.stats.length)
+       return {error:'上次调整的项目已不存在，请重新指定序号。'};
+     if(rest.includes(quoted)){
+       const allowed=found.id&&part.strings.length===1&&
+         (replacement.test(rest)||rest===quoted&&/^(?:修改|设置|改名|替换)$/.test(verb));
+       if(!allowed||hide.test(verb)||show.test(verb))return {error:bad};
+       const value=part.strings[0];
+       if(choice){
+         const label=Engine.cut(value,100);
+         if(!label)return {error:'选项文字不能为空。'};
+         st.choices[Number(choice[1])-1]=label;notes.add('第'+choice[1]+'个选项文案');
+       }else if(has(fields,id)){
+         const [key,len,label]=fields[id];
+         st[key]=Engine.cut(value,len);notes.add(label);
+       }else return {error:bad};
+       seen=true;target='';continue;
      }
-     if(/状态|进度条|数值|属性|仪表|血条|指标|读数|面板|HUD/i.test(s))target='stats';
-     else if(/标题|作品名|题名|书名/.test(s))target='title';
-     else if(/选项|分支|选择|行动|按钮|选[择项]框/.test(s))target='option';
-     else if(/对话|对白|台词|正文|文字|文本|剧情框|气泡|行距|内容框/.test(s))target='dialog';
-     else if(/背景|底图|画面|场景图|插图|插画/.test(s))target='bg';
-     else if(/强调|主题色|主色|点缀|高亮|名字|姓名|角色名/.test(s))target='accent';
-     else if(/行囊|背包|道具|物品/.test(s))target='bag';
-     else if(/时间|时钟|时刻/.test(s))target='time';
-     else if(/历史|记录|回顾/.test(s))target='record';
-     else if(/任务|目标/.test(s))target='goal';
-     else if(/圆角|行距|字号|字体|边框/.test(s)&&!target)target='dialog';
-     if(/隐藏|关掉|关闭|关了|移除|不显示|不要显示|取消显示|收起|去掉|不要|显示|展开|打开|恢复|放回|加上/.test(s)&&!/边框|圆角|加粗|阴影|颜色/.test(s)){
-       const key={stats:'showStats',title:'showTitle',bag:'showBag',time:'showTime',record:'showRecord',goal:'showGoal'}[target];
-       if(key)patch(key,!/隐藏|关掉|关闭|关了|移除|不显示|取消显示|去掉|不要|收起/.test(s));
+     // A previous fill-color focus never authorizes a story data edit.
+     if(meter&&found.id){
+       const bar=st.stats[Number(meter[1])-1];
+       if(!hide.test(verb)&&!show.test(verb)&&changeValue(bar,rest,verb)){
+         notes.add((bar.name||'第'+meter[1]+'条状态')+'数值');seen=true;target='';continue;
+       }
      }
-     if(useColor){
-       const colKey={stats:'statColor',title:'titleColor',dialog:'paper',accent:'accent',option:'accent','':'accent'}[target];
-       const unsupported=(target==='dialog'&&/文字|字色|字体颜/.test(s))||(target==='option'&&/只|仅/.test(s));
-       if(colKey&&!unsupported)patch(colKey,useColor);
-     }
-     const pos=/顶|上方|上面|上边|上移|顶部|横向状态/.test(s)?'top':/左/.test(s)?'left':/右/.test(s)?'right':/中间|中置|居中|中央/.test(s)?'center':'';
-     if(pos&&target==='stats'&&pos!=='center'){patch('statsPos',pos);patch('showStats',true)}
-     if(pos&&target==='dialog'&&pos!=='top')patch('align',pos);
-     if(/竖|垂直|纵|一列|每行一|堆叠|上下排列|一行一个/.test(s)&&target==='option')patch('mode','rows');
-     if(/一排|横|并列|并排|一行|同行/.test(s)&&target==='option'&&!/一个/.test(s))patch('mode','cards');
-     const num=s.replace(/#\w{6}/,'').match(/\d+(\.\d+)?/);
-     const step=/两|二|2\s*(号|级)/.test(s)?2:1;
-     const change=(key,unit=1)=>{
-       const val=num?Number(num[0]):null;
-       const rel=/(再|稍|有点|更|继续|增加|减少|减小|加大|变大|[大小]\s*\d+\s*号|大一|小一|高一|低一|宽一|深一|加|减|\+|-)/.test(s)&&!/(改成|变为|设为|调到|改为|到|为|设成)/.test(s);
-       const sign=/[小窄低细暗浅减短紧缩]|降低|下降|轻|少|-/g.test(s)?-1:1;
-       patch(key,val===null?d[key]+sign*unit*step:rel?d[key]+sign*val:val);
-     };
-     if(/行距|行高/.test(s)&&(!target||target==='dialog'))change('spacing',0.1);
-     else if(/透明|不透|浓度|底色深|底色浅/.test(s)&&target==='dialog'){
-       if(num){let v=Number(num[0]);if(v<=1)v*=100;patch('paperOpacity',/透明度/.test(s)&&!s.includes('不透明')?100-v:v)}
-       else patch('paperOpacity',d.paperOpacity+(/不透明|不透|浓|深|降低透明|减少透明/.test(s)?8:-8));
-     } else if(/圆角|直角|圆润|圆一|圆些|胶囊/.test(s)&&(!target||target==='dialog'||target==='option')) {
-       const key=target==='option'?'optionRadius':'radius';
-       if(/直角|无圆角|取消|去掉/.test(s))patch(key,0);
-       else if(/胶囊/.test(s))patch(key,30);
-       else change(key,5);
-     } else if(/边框|描边/.test(s)&&(!target||target==='dialog')) {
-       if(/取消|关|去掉|移除|隐藏|删除|不要/.test(s))patch('border',0);else change('border');
-     } else if(target==='bg'&&/亮|暗|遮罩|深|浅|明|淡/.test(s)){
-       patch('shade',num?Number(num[0]):d.shade+(/亮|明|浅/.test(s)?-8:8));
-     } else if(target==='bg'&&/缩|放大|拉近|拉远/.test(s)){
-       patch('zoom',num?Number(num[0]):d.zoom+(/缩小|拉远/.test(s)?-10:10));
-     } else if(/字号|字体大小|字大|字小|放大|缩小|大[点一二两三些]|小[点一二两三些]|px|像素|号字|大到|小到|大\s*\d|小\s*\d/.test(s)&&!useColor&&['','stats','title','option','dialog'].includes(target)){
-       change(({stats:'statSize',title:'titleSize',option:'optionSize'})[target]||'dialogSize',target==='title'?3:1);
-     }
-     if(/黑体|无衬线|现代字体|宋体|楷体|明体|衬线/.test(s)&&['','dialog','title'].includes(target))patch(target==='title'?'titleFont':'dialogFont',/黑体|无衬线|现代字体/.test(s)?'sans':'serif');
-     if(/加粗|细体|变细|粗体|粗一点|加重/.test(s)&&(!target||target==='dialog'))patch('strong',!/取消|细体|变细|不要/.test(s));
+     const change=styleChange(id,rest,verb,next.design);
+     if(!change)return {error:bad};
+     next.design[change.key]=change.value;
+     if(change.key==='statsPos')next.design.showStats=true;
+     target=change.focus||id;seen=true;
    }
    next.design=Engine.safeStyle(next.design,Engine.makeDesign(next.design.theme));
-   const changed=Object.keys(next.design).filter(k=>state.design[k]!==next.design[k]);
-   if(JSON.stringify(state.story)!==JSON.stringify(next.story))changed.push('data');
-   if(!changed.length)return {error:seen?'已是这个设置，或已到可调范围的边界。':'可以试试「选项纵排」「对白框靠左」或「标题改成金色」。也可以打开微调面板。'};
-   return {next,target,keys:changed,note:changed.includes('theme')?'切换至'+Engine.themes[next.design.theme].name:changed.map(k=>k==='data'?note:labels[k]).join('、')};
+   const keys=Object.keys(next.design).filter(k=>state.design[k]!==next.design[k]);
+   if(next.imageKey!==state.imageKey&&!keys.includes('art'))keys.push('art');
+   if(JSON.stringify(state.story)!==JSON.stringify(next.story))keys.push('data');
+   if(!keys.length)return {error:seen?'已是这个设置，或已到可调范围的边界。':bad};
+   const note=keys.includes('theme')?'切换至'+Engine.themes[next.design.theme].name:
+     keys.map(k=>k==='data'?[...notes].join('、'):labels[k]).join('、');
+   return {next,target,keys,note};
  }
  return {labels,edit,samples,parseColor};
 })();
@@ -702,27 +1253,71 @@ const currentArt=m=>uploaded.get(m.imageKey)||sharedArt||asset(artName(m));
 const compass=() => '<svg viewBox="0 0 74 74" class="rose" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="37" cy="37" r="27" stroke-width=".8"/><circle cx="37" cy="37" r="31" stroke-width="1" stroke-dasharray="1 3.06"/>'+Array.from({length:8},(_,i)=>'<g transform="rotate('+i*45+' 37 37) scale(1)"><path d="M37 '+(i%2?15:1)+' 42 36 37 37 32 36Z" stroke-width=".84"/><path d="M37 '+(i%2?15:1)+' 42 36 37 37Z" fill="currentColor"/></g>').join('')+'<circle cx="37" cy="37" r="6" fill="#102128"/><circle cx="37" cy="37" r="2" fill="currentColor"/></svg>';
 const zero=n=>String(n).padStart(2,'0');
 const tag=(name,id,desc)=>'<button data-do="'+id+'" aria-label="'+desc+'" title="'+desc+'">'+ico(name,18)+'<span>'+desc+'</span></button>';
-function barHtml(b,i){
- const pct=typeof b.value==='number'?limit(100*b.value/b.max,0,100):0;
- const label=esc(b.name),value=esc(b.value);
- const num=typeof b.value==='number';
- return '<button class="meter" data-do="meters" title="'+label+' · '+value+(num?' / '+esc(b.max):'')+'"><span class="meterTitle">'+ico(statsIcon[i%5],16)+'<span>'+label+'</span><b>'+value+(num&&b.max!==100?'<small> / '+esc(b.max)+'</small>':'')+'</b></span>'+(num?'<span class="rail"><i style="width:'+pct+'%"></i></span>':'<span class="rail text"></span>')+'</button>';
+const hex=v=>typeof v==='string'&&/^#[\da-f]{6}$/i.test(v)?v:'';
+const meterKey=i=>'meter'+(i+1)+'Color', sizeKey=i=>'choice'+(i+1)+'Size';
+const meterColor=(d,i)=>hex(d[meterKey(i)])||hex(d.statColor)||themes[d.theme].stat;
+const itemSize=v=>Number.isInteger(v)&&v>=13&&v<=20?v:0;
+const segments=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
+function meterName(name,full){
+ // Keep the distinguishing end of a label visible, without splitting emoji.
+ const chars=segments?Array.from(segments.segment(name),x=>x.segment):Array.from(name);
+ if(full||chars.length<=4)return esc(name);
+ return '<em>'+esc(chars.slice(0,-3).join(''))+'</em><em>'+esc(chars.slice(-3).join(''))+'</em>';
 }
-function renderStage(){
+function barHtml(b,i,full=false){
+ const num=typeof b.value==='number',pct=num?limit(b.value/b.max*100,0,100):0;
+ const label=esc(b.name),value=esc(b.value),max=esc(b.max),readout=value+(num?' / '+max:'');
+ const fill=num?'<span class="rail"><i style="width:'+pct+'%;background-color:'+meterColor(state.design,i)+'"></i></span>':'<span class="rail text"></span>';
+ return '<button class="meter" data-do="meters" title="'+label+' · '+readout+'" aria-label="状态 '+(i+1)+' · '+label+' · '+readout+'"><span class="meterTitle">'+ico(statsIcon[i%5],16)+
+ '<span class="meterName" title="'+label+'">'+meterName(b.name,full)+'</span><b title="'+readout+'">'+value+(num&&(full||b.max!==100)?'<small> / '+max+'</small>':'')+'</b></span>'+fill+'</button>';
+}
+function fitMeters(){
+ const box=canvas.querySelector('.meters');
+ if(!box||!box.clientWidth)return;
+ const values=[...box.querySelectorAll('.meterTitle b')];
+ box.classList.remove('stacked');
+ values.forEach(v=>{v.style.removeProperty('font-size');v.classList.remove('splitValue')});
+ // Use actual available space, including the extra-count button and the current font.
+ const crowded=values.some(v=>{
+   const name=v.previousElementSibling,head=name.firstElementChild||name;
+   return v.parentNode.scrollWidth>v.parentNode.clientWidth+1||v.scrollWidth>v.clientWidth+1||
+     (head.scrollWidth>head.clientWidth+1&&name.clientWidth<parseFloat(getComputedStyle(name).fontSize)*7);
+ });
+ if(!crowded)return;
+ box.classList.add('stacked');
+ for(const v of values){
+   if(v.scrollWidth<=v.clientWidth+1)continue;
+   const size=parseFloat(getComputedStyle(v).fontSize)*v.clientWidth/v.scrollWidth;
+   v.style.fontSize=Math.max(11,Math.floor(size*10)/10)+'px';
+   if(v.scrollWidth>v.clientWidth+1&&v.querySelector('small'))v.classList.add('splitValue');
+ }
+}
+function renderStage(previous){
  const m=state,st=m.story,d=m.design,t=themes[d.theme],isInk=d.theme==='ink',tech=d.theme==='orbital';
+ // A style edit must not scroll the reader back to the start or erase a draft.
+ // Keep these ephemeral values out of project files, history and shared HTML.
+ const keep=previous&&previous.turn===m.turn&&JSON.stringify(previous.story)===JSON.stringify(st);
+ const scroll=keep&&['.dialogue','.speech','.choices'].map(sel=>[sel,canvas.querySelector(sel).scrollTop]);
+ const reply=keep&&$('#speak input').value;
  const art=currentArt(m);
  canvas.className='stage '+d.theme+' stats-'+d.statsPos+' align-'+d.align+' mode-'+d.mode;
- const colors={'accent':d.accent||t.color,'bar':d.statColor||t.stat,'title':d.titleColor|| (isInk?'#222f2c':'#fff3d5'),'paper':d.paper||t.fill,'paper-alpha':d.paperOpacity/100,'shadow':d.shade/100,'font-size':d.dialogSize+'px','title-size':d.titleSize+'px','line':d.spacing,'radius':d.radius+'px','weight':d.strong?700:500,'border':d.border+'px','stat-size':d.statSize+'px','choice-size':d.optionSize+'px','choice-radius':d.optionRadius+'px','ink':t.ink,'focus':uploaded.has(m.imageKey)||sharedArt?'50%':themes[artName(m)].pos,'zoom':d.zoom/100,'display-font':'var(--'+d.titleFont+')','body-font':'var(--'+d.dialogFont+')'};
+ const colors={'accent':d.accent||t.color,'bar':t.stat,'title':d.titleColor|| (isInk?'#222f2c':'#fff3d5'),'paper':d.paper||t.fill,'paper-alpha':d.paperOpacity/100,'shadow':d.shade/100,'font-size':d.dialogSize+'px','title-size':d.titleSize+'px','line':d.spacing,'radius':d.radius+'px','weight':d.strong?700:500,'border':d.border+'px','stat-size':d.statSize+'px','choice-size':d.optionSize+'px','choice-radius':d.optionRadius+'px','ink':t.ink,'focus':uploaded.has(m.imageKey)||sharedArt?'50%':themes[artName(m)].pos,'zoom':d.zoom/100,'display-font':'var(--'+d.titleFont+')','body-font':'var(--'+d.dialogFont+')'};
  const bg=colors.paper,lum=[1,3,5].reduce((a,k,i)=>a+parseInt(bg.slice(k,k+2),16)*[.299,.587,.114][i],0);
+ // The theme's ornament colour is independent of all editable fills.
+ colors['speaker-color']=hex(d.speakerColor);colors['dialog-color']=hex(d.dialogColor);
+ colors['option-bg']=hex(d.optionBackground);colors['option-color']=hex(d.optionColor);
  colors['fixed-ink']=t.ink;colors['fixed-paper']=t.fill;
  if(d.paper)colors.ink=lum>150?'#1e2a2a':'#fff9ef';
  canvas.classList.toggle('pale',lum>150);
  for(const [k,v] of Object.entries(colors))canvas.style.setProperty('--'+k,v);
  const sectionTitle='<div class="workHeading">'+(d.showTitle?'<div class="headingBox" data-region="title">'+(isInk?'<span class="seal">山<br>行</span>':tech?'<span class="shipMark">'+ico('cube',32)+'</span>':compass())+'<div class="workName"><h2 title="'+esc(st.title)+'">'+esc(st.title)+'</h2><div class="byline">'+(isInk?'卷 '+zero(m.turn+1):t.label+' &nbsp; / &nbsp; '+zero(m.turn+1))+'</div></div></div>':'')+
  '<div class="location">'+ico('location',15)+'<span title="'+esc(st.location)+'">'+esc(st.location)+'</span>'+(d.showTime?'<i></i>'+ico('clock',14)+'<time>'+esc(st.time)+'</time>':'')+'</div></div>';
- const stats=d.showStats?'<aside class="meters" aria-label="状态栏" data-region="stats">'+st.stats.slice(0,3).map(barHtml).join('')+(st.stats.length>3?'<button class="extra" data-do="meters">+'+(st.stats.length-3)+'</button>':'')+'</aside>':'';
+ const stats=d.showStats?'<aside class="meters" aria-label="状态栏" data-region="stats">'+st.stats.slice(0,3).map((b,i)=>barHtml(b,i)).join('')+(st.stats.length>3?'<button class="extra" data-do="meters">+'+(st.stats.length-3)+'</button>':'')+'</aside>':'';
  const actions='<div class="tools" data-region="tools">'+(d.showGoal?tag('mark','goal','目标'):'')+(d.showBag?tag('bag','bag','行囊'):'')+(d.showRecord?tag('book','log','记录'):'')+'</div>';
- const buttons=st.choices.map((label,i)=>'<button data-choice="'+i+'" title="'+esc(label)+'"><i>'+(tech?'['+zero(i+1)+']':isInk?['壹','贰','叁','肆','伍','陆'][i]:zero(i+1))+'</i><span>'+esc(label)+'</span></button>').join('');
+ const buttons=st.choices.map((label,i)=>{
+   const size=itemSize(d[sizeKey(i)]);
+   return '<button data-choice="'+i+'"'+(size?' style="--item-size:'+size+'px"':'')+' title="'+esc(label)+'"><i>'+(tech?'['+zero(i+1)+']':isInk?['壹','贰','叁','肆','伍','陆'][i]:zero(i+1))+'</i><span>'+esc(label)+'</span></button>';
+ }).join('');
  canvas.innerHTML='<div class="backdrop" aria-hidden="true"><img class="art" decoding="sync" alt="" src="'+esc(art)+'"><div class="wash"></div></div><div class="film" aria-hidden="true"></div><div class="hud">'+sectionTitle+stats+'</div>'+
  '<div class="sceneFoot">'+
  '<section class="dialogue" data-region="dialogue">'+(tech?'<i class="ruler"></i>':'<i class="corner a"></i><i class="corner b"></i>')+
@@ -731,6 +1326,11 @@ function renderStage(){
  '<div class="choices" data-region="choices">'+buttons+'</div>'+
  '<form class="speak" id="speak" autocomplete="off"><i>'+ico('write',16)+'</i><input name="reply" aria-label="自由回应" placeholder="'+(m.turn===3&&st.beats?'这一幕结束了，重新体验其他选择':'写下你的回应…')+'" maxlength="180" required '+(m.turn===3&&st.beats?'disabled':'')+'><button type="submit" aria-label="发送回应" '+(m.turn===3&&st.beats?'disabled':'')+'>回应 '+ico('enter',15)+'</button></form>'+
  '</section></div>';
+ fitMeters();
+ if(keep){
+   for(const [sel,top] of scroll)if(top)canvas.querySelector(sel).scrollTop=top;
+   $('#speak input').value=reply;
+ }
 }
 const toolBtn=(name,label,icoName)=>'<button class="btn outline" data-do="'+name+'">'+(icoName?ico(icoName,16):'')+label+'</button>';
 function renderTools(){
@@ -759,15 +1359,16 @@ function setHistory(note,init=false,adding=true,group='',command=''){
 }
 function commit(m,note,opts={}){
  if(JSON.stringify(m)===JSON.stringify(state)){if(!opts.quiet)toast('当前已是这个设置');return}
- state=m;setHistory(note,false,true,opts.group||'',opts.command||'');renderStage();
+ const previous=state;
+ state=m;setHistory(note,false,true,opts.group||'',opts.command||'');renderStage(previous);
  if(!opts.quiet)renderSide(true);
 }
 function restore(index) {
  if(index<0||index>=historyStack.length){toast('没有更多版本');return}
- const back=index<cursor;cursor=index;
+ const previous=state,back=index<cursor;cursor=index;
  state=copy(historyStack[index].m);target=historyStack[index].target;
  setHistory((back?'已撤回 · ':'已恢复 · ')+historyStack[index].note,false,false);
- activeStamp=-10000;renderStage();renderSide(true);
+ activeStamp=-10000;renderStage(previous);renderSide(true);
 }
 function switchTab(id,show=true) {
  tab=id; renderSide();renderTools();if(show&&isSmall())toggleEditor(true);
@@ -784,16 +1385,54 @@ function themesMarkup(){
  (state.imageKey?'<p class="helper">使用本地图片中 · 只在本次会话保留</p>':'')+'</section>';
 }
 function range(key,value=state.design[key]){
- const [a,b]=Engine.bounds[key];return '<label class="range"><span>'+Commands.labels[key]+'</span><input type="range" min="'+a+'" max="'+b+'" value="'+value+'" step="'+(key==='spacing'?0.05:1)+'" data-prop="'+key+'"><output>'+Number(value.toFixed(2))+'</output></label>';
+ const [a,b]=Engine.bounds[key];return '<label class="range"><span>'+Commands.labels[key]+'</span><input type="range" min="'+a+'" max="'+b+'" value="'+value+'" step="'+(key==='spacing'?0.01:1)+'" data-prop="'+key+'"><output>'+Number(value.toFixed(2))+'</output></label>';
 }
 const selectRow=(k,names)=>'<div class="field"><h4>'+Commands.labels[k]+'</h4><div class="switches">'+Engine.enums[k].map((v,i)=>'<button data-set="'+k+'" data-to="'+v+'" aria-pressed="'+(state.design[k]===v)+'">'+names[i]+'</button>').join('')+'</div></div>';
+const localPaint={speakerColor:'角色名',dialogColor:'正文',optionBackground:'选项底色',optionColor:'选项文字'};
+function paintValue(key){
+ const d=state.design;
+ if(hex(d[key]))return d[key];
+ if(key==='speakerColor')return canvas.style.getPropertyValue('--accent');
+ if(key==='optionBackground')return canvas.style.getPropertyValue('--paper');
+ if(key==='optionColor'||key==='dialogColor')return canvas.style.getPropertyValue('--ink');
+ return d.statColor||themes[d.theme].stat;
+}
+function colorControl(key,name){
+ const set=!!state.design[key];
+ return '<label><input type="color" data-prop="'+key+'" value="'+paintValue(key)+'" aria-label="'+name+'颜色">'+(localPaint[key]||'')+'</label>'+
+ '<button class="inherit" data-inherit="'+key+'" aria-label="还原'+name+'颜色" '+(set?'':'disabled')+'>'+(set?'还原':'自动')+'</button>';
+}
+function syncPaint(){
+ side.querySelectorAll('[data-inherit]').forEach(button=>{
+   const key=button.dataset.inherit,field=button.previousElementSibling.querySelector('input');
+   const value=paintValue(key).toLowerCase();
+   if(field.value!==value)field.value=value;
+   button.disabled=!state.design[key];
+   button.textContent=button.disabled?'自动':'还原';
+ });
+}
+function itemControls(){
+ const {story,design}=state;
+ const choices=story.choices.map((text,i)=>{
+   const key=sizeKey(i),size=itemSize(design[key]);
+   const items=[0,13,14,15,16,17,18,19,20].map(v=>'<option value="'+v+'" '+(v===size?'selected':'')+'>'+(v?v+' px':'跟随整体')+'</option>').join('');
+   return '<label class="itemRow"><i>'+zero(i+1)+'</i><span title="'+esc(text)+'">'+esc(text)+'</span><select data-prop="'+key+'" aria-label="第'+(i+1)+'个选项字号">'+items+'</select></label>';
+ }).join('');
+ const fills=story.stats.map((b,i)=>{
+   if(typeof b.value!=='number')return '';
+   return '<div class="itemRow"><i>'+zero(i+1)+'</i><span class="meterName" title="'+esc(b.name)+'">'+meterName(b.name,false)+'</span>'+colorControl(meterKey(i),'第'+(i+1)+'条状态')+'</div>';
+ }).join('');
+ return '<section class="sSection"><h2>单个选项字号</h2>'+choices+'</section>'+
+ (fills?'<section class="sSection"><h2>单条状态填充色</h2><p class="helper">自动跟随状态条颜色。单独设置后优先使用该颜色。</p>'+fills+'</section>':'');
+}
 function tuning(){
  const d=state.design,t=themes[d.theme];
  return '<div class="labelRow"><h2>局部布局</h2><button class="link" data-do="resetStyle">'+ico('reset',14)+'还原主题</button></div>'+
  selectRow('statsPos',['左侧','右侧','顶栏'])+selectRow('align',['偏左','居中','偏右'])+selectRow('mode',['纵向','横向'])+
- '<section class="sSection"><h2>色彩与明暗</h2><div class="swatches">'+['accent','statColor','titleColor','paper'].map((k,i)=>'<label><input type="color" data-prop="'+k+'" value="'+(d[k]||[t.color,t.stat,d.theme==='ink'?'#222f2c':'#fff3d5',t.fill][i])+'">'+['强调色','状态条','标题','对白底色'][i]+'</label>').join('')+'</div>'+['shade','zoom','paperOpacity'].map(k=>range(k)).join('')+'</section>'+
+ '<section class="sSection"><h2>色彩与明暗</h2><div class="swatches">'+['accent','statColor','titleColor','paper'].map((k,i)=>'<label><input type="color" data-prop="'+k+'" value="'+(d[k]||[t.color,t.stat,d.theme==='ink'?'#222f2c':'#fff3d5',t.fill][i])+'">'+['强调色','状态条','标题','对白底色'][i]+'</label>').join('')+'</div>'+
+ '<div class="swatches localPaint">'+Object.entries(localPaint).map(([key,name])=>'<div>'+colorControl(key,name)+'</div>').join('')+'</div>'+['shade','zoom','paperOpacity'].map(k=>range(k)).join('')+'</section>'+
  '<section class="sSection"><h2>排版与边框</h2>'+selectRow('dialogFont',['宋体','黑体'])+selectRow('titleFont',['宋体','黑体'])+['dialogSize','titleSize','optionSize','statSize','spacing','radius','optionRadius','border'].map(k=>range(k)).join('')+'</section>'+
- '<section class="sSection"><h2>可见元素</h2><div class="checks">'+['showTitle','showTime','showStats','showGoal','showBag','showRecord','strong'].map(k=>'<label><input type="checkbox" data-prop="'+k+'" '+(d[k]?'checked':'')+'>'+Commands.labels[k]+'</label>').join('')+'</div></section>';
+ itemControls()+'<section class="sSection"><h2>可见元素</h2><div class="checks">'+['showTitle','showTime','showStats','showGoal','showBag','showRecord','strong'].map(k=>'<label><input type="checkbox" data-prop="'+k+'" '+(d[k]?'checked':'')+'>'+Commands.labels[k]+'</label>').join('')+'</div></section>';
 }
 function fields(){
  const st=state.story;
@@ -801,7 +1440,7 @@ function fields(){
  return '<div class="labelRow"><h2>舞台内容</h2><button class="link" data-do="import">'+ico('codes',16)+'导入 JSON</button></div>'+
  field('title','作品名',72)+'<div class="two">'+field('location','地点')+field('time','时间',45)+field('speaker','说话人',50)+field('role','角色身份',36)+'</div>'+field('opening','当前对白',4200,3)+
  '<section class="sSection"><div class="labelRow"><h2>状态栏</h2><button class="link" data-do="addStat">'+ico('expand',15)+'添加</button></div><div class="statLine captions"><span>名称</span><span>数值 / 文本</span><span>上限</span><span></span></div>'+
- st.stats.map((bar,i)=>'<div class="statLine">'+['name','value','max'].map((k,j)=>'<input data-index="'+i+'" data-stat="'+k+'" aria-label="状态'+(i+1)+['名称','数值','上限'][j]+'" value="'+esc(bar[k])+'" maxlength="'+[42,72,16][j]+'" '+(j===2?'type="number" min="0.01" step="any"':'')+'>').join('')+'<button class="icon-btn" data-remove="'+i+'" title="删除状态" aria-label="删除状态" '+(st.stats.length<=1?'disabled':'')+'>'+ico('trash',16)+'</button></div>').join('')+'<p class="helper">此处编辑的数值会限制在 0 到上限之间。含斜线的输入按文字保留。画面最多显示三项，点读数展开全部。</p></section>'+
+ st.stats.map((bar,i)=>'<div class="statLine">'+['name','value','max'].map((k,j)=>'<input data-index="'+i+'" data-stat="'+k+'" aria-label="状态'+(i+1)+['名称','数值','上限'][j]+'" value="'+esc(bar[k])+'" maxlength="'+[320,72,24][j]+'" title="'+esc(bar[k])+'" '+(j===2?'type="number" min="0.01" step="any"':'')+'>').join('')+'<button class="icon-btn" data-remove="'+i+'" title="删除状态" aria-label="删除状态" '+(st.stats.length<=1?'disabled':'')+'>'+ico('trash',16)+'</button></div>').join('')+'<p class="helper">此处编辑的数值会限制在 0 到上限之间。含斜线的输入按文字保留。画面最多显示三项，点读数展开全部。</p></section>'+
  '<section class="sSection">'+field('goal','当前目标',300,2)+'<label class="inputLabel">行动选项 · 每行一条，最多六条<textarea required data-list="choices" rows="3">'+esc(st.choices.join('\n'))+'</textarea></label><label class="inputLabel">行囊 · 每行一件<textarea data-list="inventory" rows="3">'+esc(st.inventory.join('\n'))+'</textarea></label></section>';
 }
 function renderSide(keep=false){
@@ -863,7 +1502,7 @@ function openHistory(){
  show('history','版本历史','<p class="lead">选一条记录即可返回。编辑旧版本会替换后面的记录。最多保存本次会话中的 65 版。</p><div class="historyList">'+historyStack.map((v,i)=>'<button data-ver="'+i+'" aria-pressed="'+(i===cursor)+'"><span>'+zero(i+1)+'</span><span>'+esc(v.note)+(v.command?'<small>'+esc(v.command)+'</small>':'')+'</span>'+(i===cursor?ico('check'):ico('history',16))+'</button>').reverse().join('')+'</div>');
 }
 function openMeters(){
- show('meters','全部状态',(fileOnly?'<p class="lead">本幕的全部读数</p>':'<p class="lead">点击数值编辑细节，或在数据面板里新增文本与数值。</p>')+'<div class="allMetrics">'+state.story.stats.map(barHtml).join('')+'</div>'+(fileOnly?'':'<div class="actions">'+primary('editStats','编辑状态')+'</div>'));
+ show('meters','全部状态',(fileOnly?'<p class="lead">本幕的全部读数</p>':'<p class="lead">点击数值编辑细节，或在数据面板里新增文本与数值。</p>')+'<div class="allMetrics">'+state.story.stats.map((b,i)=>barHtml(b,i,true)).join('')+'</div>'+(fileOnly?'':'<div class="actions">'+primary('editStats','编辑状态')+'</div>'));
 }
 function openLog(){
  const lines=[...state.log,{speaker:state.story.speaker,text:state.story.opening}];
@@ -934,7 +1573,13 @@ function editField(el){
    const raw=el.value.trim(),n=Number(raw);
    if(a.stat==='max'){if(!Number.isFinite(n)||n<=0)return;bar.max=n}
    else if(a.stat==='value')bar.value=raw!==''&&Number.isFinite(n)?limit(n,0,bar.max):raw;
-   else bar.name=raw;
+   else {
+     // maxlength counts UTF-16 units, while the schema counts Unicode code points.
+     const name=Array.from(el.value);
+     if(name.length>160)el.value=name.slice(0,160).join('');
+     bar.name=Array.from(el.value.trim()).slice(0,160).join('');
+   }
+   el.title=String(bar[a.stat]);
    label='状态数据';key=i+'-'+a.stat;
  }
  if(a.list){
@@ -945,12 +1590,19 @@ function editField(el){
   st[a.list]=items;key=a.list;label=key==='choices'?'行动选项':'行囊内容';
  }
  if(a.prop){
-   key=a.prop;label=Commands.labels[key];
-   const value=el.type==='checkbox'?el.checked:el.type==='range'?Number(el.value):el.value;
+   key=a.prop;
+   if(!Object.hasOwn(d,key))return;
+   label=Commands.labels[key]||el.getAttribute('aria-label');
+   const value=el.type==='checkbox'?el.checked:el.type==='range'||el.type==='select-one'?Number(el.value):el.value;
+   if(el.type==='color'&&!hex(value))return;
+   if(el.type==='select-one'&&value!==itemSize(value))return;
    d[key]=value;
    if(el.type==='range')el.nextElementSibling.textContent=value;
  }
- if(label)commit(m,'编辑 · '+label,{quiet:true,group:key});
+ if(label){
+   commit(m,'编辑 · '+label,{quiet:true,group:el.type==='select-one'?'':key});
+   if(el.type==='color')syncPaint();
+ }
 }
 const actions={
  import:()=>show('import','导入作品',importMarkup(),true),
@@ -995,7 +1647,17 @@ function bind(){
     delete m.imageKey;m.design.art=a.art;commit(m,'更换插画');if(isSmall())toggleEditor(false);
   }
   if(a.set){m.design[a.set]=a.to;if(a.set==='statsPos')m.design.showStats=true;commit(m,'调整 · '+Commands.labels[a.set])}
-  if(a.remove!==undefined&&m.story.stats.length>1){m.story.stats.splice(Number(a.remove),1);commit(m,'删除状态')}
+  if(a.inherit&&Object.hasOwn(m.design,a.inherit)){
+    m.design[a.inherit]='';
+    commit(m,'还原 · '+(Commands.labels[a.inherit]||localPaint[a.inherit]||'单条状态填充色'));
+  }
+  if(a.remove!==undefined&&m.story.stats.length>1){
+    const index=Number(a.remove);
+    m.story.stats.splice(index,1);
+    for(let i=index;i<15;i++)m.design[meterKey(i)]=m.design[meterKey(i+1)]||'';
+    m.design[meterKey(15)]='';
+    commit(m,'删除状态');
+  }
  });
  document.addEventListener('submit',e=>{
    e.preventDefault();
@@ -1039,6 +1701,7 @@ function bind(){
  });
  window.addEventListener('resize',resize);
  new ResizeObserver(resize).observe($('#viewport'));
+ new ResizeObserver(fitMeters).observe(canvas);
  document.addEventListener('dragover',e=>e.preventDefault());
  document.addEventListener('drop',async e=>{
   e.preventDefault();if(fileOnly)return;

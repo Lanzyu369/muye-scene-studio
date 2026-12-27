@@ -141,10 +141,10 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 .tools{gap:19px;flex:none;color:color-mix(in srgb,var(--ink) 84%,transparent)}.tools button{font-size:.86rem;gap:5px;white-space:nowrap;min-height:30px}.tools button:hover{color:var(--accent)}
 .speech{font-family:var(--body-font);white-space:pre-line;letter-spacing:.048em;font-size:var(--font-size);font-weight:var(--weight);line-height:var(--line);max-height:14.5cqh;min-height:calc(2em * var(--line));margin:clamp(7px,1.4cqh,20px) 0 clamp(12px,2cqh,20px);overflow-wrap:anywhere;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent-line) transparent}
 .choices{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:11px;flex:none}
-.choices button{font-size:var(--choice-size);border:1px solid var(--accent-line);border-radius:var(--choice-radius);position:relative;overflow:hidden;background:color-mix(in srgb,var(--accent) 5%,transparent);padding:11px 13px;min-height:43px;line-height:1.45;gap:12px;min-width:0;letter-spacing:.04em}
+.choices button{font-size:var(--choice-size);border:1px solid var(--accent-line);border-radius:var(--choice-radius);position:relative;overflow:hidden;background:var(--option-bg,color-mix(in srgb,var(--accent) 5%,transparent));padding:11px 13px;min-height:43px;line-height:1.45;gap:12px;min-width:0;letter-spacing:.04em}
 .choices i{font: .84em var(--mono);color:var(--accent);flex:none}
 .choices span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.choices button:hover,.choices button:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+.choices button:hover,.choices button:focus-visible{background:var(--option-bg,color-mix(in srgb,var(--accent) 18%,transparent));border-color:var(--accent)}
 .mode-rows .choices{display:flex;flex-direction:column;gap:7px;max-height:19cqh;min-height:52px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--accent-line) transparent}.mode-rows .choices button{flex:none;justify-content:flex-start;min-height:36px;padding:7px 14px}.mode-rows .choices button span{white-space:normal;overflow-wrap:anywhere;text-align:left}
 .speak{margin-top:clamp(11px,2.25cqh,19px);border-top:1px solid var(--trim);padding-top:clamp(7px,1.35cqh,14px);gap:4px;flex:none}.speak i{display:flex;opacity:.75}
 .speak input:not([type=range],[type=checkbox],[type=color]){font-size:.92rem;padding:5px 8px;background:none;color:inherit;border:none;box-shadow:none;flex:1}
@@ -294,6 +294,8 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 .orbital .workName h2{letter-spacing:-.028em}
 .speech,.speaker b,.choices button{letter-spacing:.003em}
 .speaker span{letter-spacing:.02em}
+.speaker b{color:var(--speaker-ink)}
+.speech{color:var(--speech-ink)}
 .choices button span{color:var(--option-ink)}
 .choices button span{white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
 .speech{line-height:var(--line)}
@@ -324,8 +326,14 @@ dialog header h2{font-size:1.13rem}#modalBody{padding:20px 24px 24px;overflow-y:
 dialog header h2{min-width:0;overflow-wrap:anywhere}
 #modalBody{min-width:0;overflow-wrap:anywhere}
 #modalBody .meter{font-size:.93rem}
-#modalBody .meterTitle b{white-space:normal;overflow-wrap:anywhere}
-#modalBody .meterTitle span{white-space:normal;overflow-wrap:anywhere;text-align:left}
+/* Compact meters reserve room for the reading before truncating the name.
+   The expanded sheet is also the full, touch-accessible text view. */
+.stage .meterTitle span{min-width:0;flex:1 1 auto;text-align:left}
+.stage .meterTitle b{flex:none}
+.stage .meterTitle.numeric b{max-width:100%}
+#modalBody .meterTitle{display:grid;grid-template-columns:16px minmax(0,1fr);gap:3px 8px;text-align:left}
+#modalBody .meterTitle b,#modalBody .meterTitle span{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:none;overflow:visible}
+#modalBody .meterTitle b{grid-column:2;margin:0}
 .statLine{grid-template-columns:minmax(0,1.2fr) minmax(0,1.1fr) minmax(0,.78fr) 28px}
 .statLine.captions span{font-size:.74rem}
 @media(min-width:821px) and (max-width:1030px){.device{left:51.5%}.appbar{padding-inline:12px}}
@@ -474,6 +482,19 @@ dialog header h2{min-width:0;overflow-wrap:anywhere}
  #commandForm{padding-block:3px}
  #commandForm textarea{height:32px;padding-top:4px}
 }
+/* Tall phone canvases: reserve space for the reply and scroll the two variable sections. */
+@container (max-width:480px) and (min-height:680px){
+ .stage .speech{flex-shrink:1;min-height:0}
+ .stage.mode-rows:not(.stats-top) .meters{top:43cqh;transform:translateY(-100%)}
+ .stage.mode-rows .dialogue{max-height:calc(57cqh - max(12px,env(safe-area-inset-bottom)) - 10px);padding-block:14px 10px}
+ .stage.mode-rows .speech{margin-block:7px 10px;max-height:4lh}
+ .stage.mode-rows .choices{max-height:clamp(180px,26cqh,204px)}
+ .stage.mode-rows .choices button{padding-block:6px}
+ .stage.mode-rows .speak{margin-top:8px;padding-top:5px}
+}
+@container (max-width:480px) and (min-height:800px){
+ .stage.mode-rows .speech{max-height:5lh}
+}
 </style>
 </head>
 <body>
@@ -587,11 +608,13 @@ const Engine = (() => {
     const out=a.slice(0,max).map(v=>obj(v)?get(v,['name','label','title','text','action','名称','文字','文本','内容'],100):cut(v,100)).filter(Boolean);
     return out.length?out:copy(defaultItems);
   };
+  // A label can end in a distinguishing suffix. Count Unicode code points, not bytes.
+  const statName=v=>Array.from(cut(v,320)).slice(0,160).join('');
   function statList(raw,defaults) {
     const items=Array.isArray(raw)?raw:obj(raw)?Object.entries(raw).map(([key,v])=>obj(v)?{...v,name:key}:{name:key,value:v}):[];
     const res=[];
     for(const el of items.slice(0,16)) {
-      const name=obj(el)?get(el,['name','key','label','title','名称','属性','名字','指标'],42):cut(el,42);
+      const name=statName(obj(el)?get(el,['name','key','label','title','名称','属性','名字','指标'],320):el);
       if(!name)continue;
       let value=obj(el)?get(el,['value','current','now','val','数值','值','当前','当前值'],72):'50';
       let max=obj(el)?get(el,['max','maximum','limit','上限','最大值'],24):'';
@@ -604,7 +627,11 @@ const Engine = (() => {
     }
     return res.length?res:defaults.map((name,i)=>({name,value:[76,62,35][i]??50,max:100}));
   }
-  const makeDesign=(theme)=>({theme,statsPos:themes[theme].layout,align:'center',mode:'cards',accent:'',statColor:'',titleColor:'',dialogColor:'',optionColor:'',paper:'',paperOpacity:91,shade:15,dialogSize:18,titleSize:33,spacing:1.78,radius:theme==='orbital'?0:theme==='ink'?2:9,border:1,statSize:14,optionSize:15,optionRadius:theme==='orbital'?0:5,showTitle:true,showStats:true,showBag:true,showTime:true,showRecord:true,showGoal:true,strong:false,titleFont:theme==='orbital'?'sans':'serif',dialogFont:theme==='orbital'?'sans':'serif',art:'auto',zoom:100});
+  const meterKeys=Array.from({length:16},(_,i)=>'meter'+(i+1)+'Color');
+  const choiceKeys=Array.from({length:6},(_,i)=>'choice'+(i+1)+'Size');
+  const colorKeys=new Set(['accent','statColor','titleColor','paper','speakerColor','dialogColor','optionBackground','optionColor',...meterKeys]);
+  const overrides=Object.fromEntries([...meterKeys.map(k=>[k,'']),...choiceKeys.map(k=>[k,0])]);
+  const makeDesign=(theme)=>({theme,statsPos:themes[theme].layout,align:'center',mode:'cards',accent:'',statColor:'',titleColor:'',speakerColor:'',dialogColor:'',optionBackground:'',optionColor:'',...overrides,paper:'',paperOpacity:91,shade:15,dialogSize:18,titleSize:33,spacing:1.78,radius:theme==='orbital'?0:theme==='ink'?2:9,border:1,statSize:14,optionSize:15,optionRadius:theme==='orbital'?0:5,showTitle:true,showStats:true,showBag:true,showTime:true,showRecord:true,showGoal:true,strong:false,titleFont:theme==='orbital'?'sans':'serif',dialogFont:theme==='orbital'?'sans':'serif',art:'auto',zoom:100});
   const bounds={paperOpacity:[40,100],shade:[0,70],dialogSize:[14,26],titleSize:[20,48],statSize:[12,21],optionSize:[13,20],spacing:[1.25,2.1],radius:[0,32],optionRadius:[0,32],border:[0,4],zoom:[100,145]};
   const enums={statsPos:['left','right','top'],align:['left','center','right'],mode:['rows','cards'],dialogFont:['serif','sans'],titleFont:['serif','sans'],art:['auto','tide','orbital','ink']};
   function safeStyle(d,base) {
@@ -616,7 +643,8 @@ const Engine = (() => {
       if(own(bounds,key)&&typeof v==='number'&&Number.isFinite(v))result[key]=limit(v,...bounds[key]);
       else if(typeof base[key]==='boolean'&&typeof v==='boolean')result[key]=v;
       else if(own(enums,key)&&enums[key].includes(v))result[key]=v;
-      else if(['accent','statColor','titleColor','paper','dialogColor','optionColor'].includes(key)&&typeof v==='string'&&/^#[\da-fA-F]{6}$/.test(v))result[key]=v;
+      else if(colorKeys.has(key)&&typeof v==='string'&&(v===''||/^#[\da-fA-F]{6}$/.test(v)))result[key]=v;
+      else if(choiceKeys.includes(key)&&Number.isFinite(v)&&(v===0||(v>=13&&v<=20)))result[key]=v;
     }
     return result;
   }
@@ -652,7 +680,7 @@ const Engine = (() => {
     const line=opening||description||'This is where the story begins.';
     const dialogue=saved?line:line.replace(/\{\{char\}\}/gi,()=>speaker).replace(/\{\{user\}\}/gi,'you');
     const story={title:title||speaker+'’s story',genre:genre||group[0],speaker,role:get(o,['role','角色身份','身份','职业'],36)||get(hero,['role','身份','职业'],36)||group[0],
-      time:get(o,['time','时间','日期','date','day'],45)||'Prologue',location:get(o,['location','place','地点','场景','位置','初始地点'],66)||get(w,['location','地点','name'],66)||group[0],
+      time:get(o,['time','时间','日期','date','day'],45)||'Prologue',location:get(o,['location','place','地点','场景','位置','初始地点'],66)||get(w,['location','地点','name','名称'],66)||group[0],
       description,opening:cut(dialogue,4200),stats,choices,inventory:inv,goal:get(o,['goal','objective','quest','任务','目标','主线'],300)||description.slice(0,180)||'Keep exploring.'};
     const theme=saved&&obj(raw.design)&&typeof raw.design.theme==='string'&&own(themes,raw.design.theme)?raw.design.theme:group[1];
     // An exported project is already normalized. Preserve intentional blanks
@@ -663,7 +691,7 @@ const Engine = (() => {
       }
       if(Array.isArray(o.stats)&&o.stats.length){
         const clean=o.stats.filter(v=>obj(v)&&typeof v.name==='string'&&['number','string'].includes(typeof v.value)).slice(0,16).map(v=>({
-         name:cut(v.name,42),value:typeof v.value==='number'&&Number.isFinite(v.value)?v.value:cut(v.value,72),max:(typeof v.max==='number'&&Number.isFinite(v.max)&&v.max>0)?v.max:100
+         name:statName(v.name),value:typeof v.value==='number'&&Number.isFinite(v.value)?v.value:cut(v.value,72),max:(typeof v.max==='number'&&Number.isFinite(v.max)&&v.max>0)?v.max:100
         }));
         if(clean.length)story.stats=clean;
       }
@@ -710,7 +738,7 @@ const Engine = (() => {
     }
     return next;
   }
-  return {themes,library,groups,copy,cut,limit,makeDesign,safeStyle,enums,bounds,parse,sample,exportJSON,step};
+  return {themes,library,groups,copy,cut,statName,limit,makeDesign,safeStyle,enums,bounds,parse,sample,exportJSON,step};
 })();
 if(typeof module!=='undefined') module.exports=Engine;
 </script>
@@ -719,19 +747,23 @@ if(typeof module!=='undefined') module.exports=Engine;
 const Commands = (() => {
  const labels={
   statsPos:'Stat position',align:'Dialogue box',mode:'Choices',accent:'Accent',statColor:'Meter color',
-  titleColor:'Title color',dialogColor:'Dialogue color',optionColor:'Choice color',paper:'Panel color',
+  titleColor:'Title color',speakerColor:'Speaker color',dialogColor:'Dialogue color',optionBackground:'Choice fill',optionColor:'Choice color',paper:'Panel color',
   paperOpacity:'Panel opacity',shade:'Dimming',dialogSize:'Dialogue size',titleSize:'Title size',
   spacing:'Line height',radius:'Panel corners',border:'Border width',statSize:'Stat size',
   optionSize:'Choice size',optionRadius:'Choice corners',showTitle:'Title',showStats:'Stats',
   showBag:'Inventory',showTime:'Time',showRecord:'Log',showGoal:'Goal',strong:'Bold dialogue',
   titleFont:'Title font',dialogFont:'Dialogue font',art:'Artwork',zoom:'Art zoom',theme:'Theme'
  };
+ for(let i=1;i<=6;i++)labels['choice'+i+'Size']='Choice '+i+' size';
+ for(let i=1;i<=16;i++)labels['meter'+i+'Color']='Meter '+i+' color';
  const samples=[
   'Move stats left','Stack choices','Move the dialogue box right','Make the title gold',
   'Make the text 2px bigger','Darken the background','Make the meters mint green',
   'Set panel corners to 20px','Hide the goal','Round the choices to 18px','Set line height to 1.9',
   'Set panel opacity to 76%','Set the dialogue color to ivory','Use the mountain artwork',
-  'Set choice 1 to "Look around"','Set the location to "The Old Inn"'
+  'Set choice 1 to "Look around"','Set the location to "The Old Inn"',
+  'Make the speaker name pink','Set the option background to navy',
+  'Set the second choice size to 19px','Make the first meter coral'
  ];
  const palette={
   'off white':'#ffefd0','warm white':'#fff1d5','warm gold':'#e5af5e','mint green':'#69e5bb',
@@ -751,14 +783,43 @@ const Commands = (() => {
   return name ? palette[name[0]] : '';
  }
 
- // A comma, period or "and" inside a title must never start a second command.
- function clauses(text){
+ // Protect complete labels before splitting clauses or reading a number.
+ // A zero index marks a duplicate. The user can always write "stat #2".
+ function statTokens(stats){
+  const entries=new Map();
+  stats.forEach(({name},i)=>{
+   const id=name.trim().toLowerCase();
+   if(id)entries.set(id,entries.has(id)?0:i+1);
+  });
+  const names=stats.map(b=>b.name.trim()).filter(Boolean).sort((a,b)=>b.length-a.length);
+  const headPattern=/(?:^|[,;，；\n.]|\b(?:and|then|also)\s+)\s*(?:(?:please|just|only|can you|could you|would you|i want to) +)*(?:(?:set|make|change|adjust|raise|increase|add|boost|lower|reduce|decrease|subtract|drop|update|paint|colou?r) +)?(?:\d+(?:\.\d+)? (?:to|from) +)?(?:only +)?(?:the +)?(?:(?:value|reading|fill|colou?r) of (?:the +)?)?(?:(?:stat|meter|gauge) (?:(?:named|called) )?)?$/i;
+  return function match(head,rest,quoted){
+   head=head.replace(/[ \t]+/g,' ');
+   if(!names.length||!headPattern.test(head))return null;
+   if(quoted===undefined&&(/^(?:stat|meter|gauge) +#\d+\b/i.test(rest)||(/\b(?:stat|meter|gauge) $/i.test(head)&&/^#\d+\b/.test(rest))))return null;
+   const name=quoted??names.find(k=>rest.slice(0,k.length).toLowerCase()===k.toLowerCase()&&/^(?:$|[\s+=:−.,;，；!?'’-])/.test(rest.slice(k.length)));
+   if(!name||!entries.has(name.toLowerCase()))return null;
+   const tail=(quoted===undefined?rest.slice(name.length):rest).trimStart();
+   const amount=/^(?:['’]s\s+)?(?:(?:stat|meter|value|reading)\s+)?(?:(?:to|at|by|=|:|[+−-])\s*)?-?\d+(?:\.\d+)?(?!\w|\.\d|\s*(?:px|pixels?)\b)/.test(toNumbers(tail.toLowerCase()));
+   const reverse=/\b(?:add|subtract) \d+(?:\.\d+)? (?:to|from) (?:the )?(?:stat )?$/i.test(head);
+   const fill=/\b(?:stat|meter|gauge) (?:(?:named|called) )?$/i.test(head)||!identify(name.toLowerCase())||quoted!==undefined;
+   const paint=fill&&(/^(?:['’]s\s+)?(?:colou?r|fill)\b/i.test(tail)||/^(?:to\s+)?#/i.test(tail)||tail.replace(/^to\s+/i,'').search(named)===0);
+   if(!amount&&!reverse&&!paint)return null;
+   return {length:name.length,token:'\u0003'+entries.get(name.toLowerCase())+'\u0004'};
+  };
+ }
+ function clauses(text,stats){
+  const lookup=statTokens(stats);
   const literals=[], parts=[];
   const pairs={'"':'"', '“':'”', '‘':'’', "'":"'",'「':'」','『':'』'};
   let clean='';
   if(/[\u0000-\u0008\u000b-\u001f]/.test(text.replace(/\r/g,'')))return null;
   for(let i=0;i<text.length;i++){
    const c=text[i];
+   if(i===0||/[\s,;，；]/.test(text[i-1])){
+    const found=lookup(clean,text.slice(i));
+    if(found){clean+=found.token;i+=found.length-1;continue}
+   }
    if((c==="'"||c==='’')&&/[\p{L}\p{N}]/u.test(text[i-1]||'')){clean+=c;continue}
    if(!pairs[c]){
     if(/[”」』]/.test(c))return null;
@@ -772,7 +833,8 @@ const Commands = (() => {
     value+=ch;
    }
    if(!closed)return null;
-   clean+='\u0001'+literals.push(value)+'\u0002';
+   const found=lookup(clean,text.slice(i+1),value);
+   clean+=found?found.token:'\u0001'+literals.push(value)+'\u0002';
   }
   const pieces=clean.replace(/\bink and jade\b/gi,'Ink & Jade').split(/\s*(?:[,;，；\n]|\.(?=\s|$)|\b(?:and then|then|and|but also|also|plus also)\b)\s*/i);
   for(const p of pieces){
@@ -781,8 +843,25 @@ const Commands = (() => {
   }
   return {parts,literals};
  }
- const numberWords={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
- const toNumbers=s=>s.replace(/\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g,k=>numberWords[k]);
+ const cardinals='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+ const numberWords=new RegExp('\\b(?:'+cardinals.join('|')+')\\b','g');
+ const toNumbers=s=>s.replace(numberWords,k=>cardinals.indexOf(k));
+ const ordinals='zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split(' ');
+ const slot='(?:\\d{1,2}(?:st|nd|rd|th)?|'+ordinals.join('|')+'|'+cardinals.join('|')+')';
+ const noun='(?:choice|option|button|response|action|stat(?:us|istic)?(?: bar)?|meter|gauge|readout|progress bar|bar)';
+ const indexed=new RegExp('\\b('+noun+')\\s*(?:(?:number|no\\.?)\\s*|#\\s*)?('+slot+')(?!\\w|\\s*(?:%|px\\b|pixels?\\b|points?\\b|per\\b))|(?:#|\\b)('+slot+')\\s+('+noun+')\\b','g');
+ function reference(s){
+  const tagged=s.match(/\u0003(\d+)\u0004/);
+  const matches=[...s.matchAll(indexed)];
+  if(matches.length+(tagged?1:0)>1)return {error:'Specify one choice or meter at a time.'};
+  if(tagged)return {kind:'meter',n:Number(tagged[1]),phrase:s.replace(/(?:\b(?:stat|meter|gauge) (?:(?:named|called) )?)?\u0003\d+\u0004(?:'s)?/,'meter')};
+  if(!matches.length)return null;
+  const [label,a,b,c,d]=matches[0],number=b||c;
+  const kind=/^(choice|option|button|response|action)$/.test(a||d)?'choice':'meter';
+  const n=/^\d/.test(number)?parseInt(number,10):Math.max(ordinals.indexOf(number),cardinals.indexOf(number));
+  const start=matches[0].index;
+  return {kind,n,phrase:s.slice(0,start)+kind+s.slice(start+label.length).replace(/^'s\b/,'')};
+ }
  const fieldNames={
   'title':'title','story title':'title','story name':'title','story':'title','title text':'title',
   'name':'speaker','speaker':'speaker','character':'speaker','character name':'speaker','speaker name':'speaker',
@@ -797,7 +876,9 @@ const Commands = (() => {
  const sizes={stats:'statSize',title:'titleSize',option:'optionSize',dialog:'dialogSize'};
  const unsupported='Try “Move stats left”, “Stack choices” or “Make the title gold”. Put new story text in quotes.';
  function identify(s){
-  if(/\b(?:accent|highlight|primary colou?r|theme colou?r|speaker(?:’s|s)?(?: name)?|character name|nameplate)\b/.test(s))return 'accent';
+  if(/\b(?:speaker(?:'s|s)?(?: name)?|character(?:'s)? name|nameplate)\b/.test(s))return 'speaker';
+  if(/\b(?:accent|highlight|primary colou?r|theme colou?r)\b/.test(s))return 'accent';
+  if(/\b(?:goal|objective|mission|quest|inventory|bag|log|history|clock|time) buttons?\b/.test(s))s=s.replace(/\bbuttons?\b/g,'');
   if(/\b(?:stats?|status|statistic[s]?|readouts?|meters?|gauges?|progress bars?|hud|health bar|attributes?)\b/.test(s))return 'stats';
   if(/\b(?:title|heading|headline)\b/.test(s))return 'title';
   if(/\b(?:choices?|options?|buttons?|actions?|branches|responses?)\b/.test(s))return 'option';
@@ -809,6 +890,34 @@ const Commands = (() => {
   if(/\b(?:objectives?|goal[s]?|quest|mission)\b/.test(s))return 'goal';
   if(/\b(?:text|copy|paper|opacity|transparency|translucent|transparent|opaque)\b/.test(s))return 'dialog';
   return '';
+ }
+ // A generic word like "text" or "button" alone cannot identify a custom object.
+ // Remove only the vocabulary of the selected scope, then validate the operation.
+ const subjects={
+  title:/\b(?:story|title|heading|headline|text|letters?|type|font|copy)\b/g,
+  speaker:/\b(?:speaker|speakers|character|name|nameplate|text|letters?|font)\b/g,
+  accent:/\b(?:theme|accent|highlight|primary)\b/g,
+  stats:/\b(?:stats?|status|statistics?|readouts?|meters?|gauges?|progress|bars?|hud|health|attributes?)\b/g,
+  option:/\b(?:choices?|options?|buttons?|actions?|branches|responses?|labels?|text|font|letters?|type|copy)\b/g,
+  dialog:/\b(?:dialog(?:ue)?|speech|chat|body|narration|bubble|panel|text|box|textbox|paper|letters?|font|type|copy)\b/g
+ };
+ function styleWords(s,t){
+  return s.replace(/'s\b|'\B/g,'').replace(subjects[t]||/^$/g,' ')
+   .replace(/\b(?:set|change|make|turn|use|apply|adjust|update|give|switch|put|want|i|would|like|please|just|it|its|that|them|their|to|in|inside|as|for|on|of|at|into|with|the|same|a|an|my|all|each|every|instead|now|too|again)\b/g,' ');
+ }
+ function colorWords(s,t){
+  let words=styleWords(s.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/i,'').replace(named,''),t)
+   .replace(/\b(?:paint|recolou?r|colou?rs?|tint|hue|shade|foreground|bright|dark|light|solid)\b/g,' ');
+  if(t==='stats')words=words.replace(/\b(?:fills?|filled|filling|portion|part)\b/g,' ');
+  if(t==='option'||t==='dialog')words=words.replace(/\b(?:backgrounds?|backdrops?|fills?|bg)\b/g,' ');
+  return !words.replace(/[:=]/g,'').trim();
+ }
+ function sizeWords(s,t){
+  const numbers=s.match(/\d+(?:\.\d+)?|\.\d+/g);
+  if(numbers?.length>1||/\b(?:to|at|of)\s*-\s*\d/.test(s))return false;
+  return !styleWords(s.replace(/(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:px|pixels?|points?))?(?!\w)/g,' '),t)
+   .replace(/\b(?:size|sizes|sizing|steps?|levels?|larger|smaller|bigger|increase|decrease|enlarge|grow|shrink|raise|lower|reduce|add|subtract|up|down|by|plus|minus|more|less|another|extra|little|bit|slightly|much|even|further|default|inherit|reset|clear|px|pixels?)\b|[=:+-]/g,' ')
+   .trim();
  }
  function preset(s){
   if(/\b(?:harbou?r(?: log)?|tide|maritime|nautical|lighthouse|sea|ocean|fog|coastal)\b/.test(s))return 'tide';
@@ -823,27 +932,19 @@ const Commands = (() => {
   if(m.story.choices.length>3||m.story.choices.some(x=>x.length>24))style.mode='rows';
   return style;
  }
- function updateStat(st,s){
-  // Skip ambiguous names. Text edits and style changes have their own syntax.
-  for(const bar of [...st.stats].sort((a,b)=>b.name.length-a.name.length)){
-   if(!bar.name)continue;
-   const name=bar.name.toLowerCase().replace(/[.*+?^$()|[\]{}\\]/g,'\\$&');
-   const re=new RegExp('^(?:(set|make|change|adjust|raise|increase|add|boost|lower|reduce|decrease|subtract|drop) +)?(?:the +)?(?:stat +)?'+name+'(?: +(?:stat|value))? *(?:(to|at|by|=|:|[+−-]) *)?(-?\\d+(?:\\.\\d+)?)(%?)(?: */ *(\\d+(?:\\.\\d+)?))?$');
-   let phrase=s.replace(/^(add|subtract) (\d+(?:\.\d+)?) (?:to|from) (?:the )?(.+)$/,'$1 $3 by $2');
-   let m=phrase.match(re);
-   if(!m)m=toNumbers(phrase).match(re);
-   if(!m)continue;
-   const [,verb,op,raw,percent,maximum]=m;
-   const max=maximum?Number(maximum):bar.max;
-   const amount=Number(raw)*(percent?max/100:1);
-   const relative=op==='by'||/^[-+−]$/.test(op)||(!op&&/^(add|subtract|raise|increase|boost|lower|decrease|drop|reduce)$/.test(verb));
-   if(!(max>0)||!Number.isFinite(max)||!Number.isFinite(amount)||(relative&&typeof bar.value!=='number'))return null;
-   const sign=op==='-'||op==='−'||/^(subtract|lower|decrease|reduce|drop)$/.test(verb)?-1:1;
-   bar.max=max;
-   bar.value=Engine.limit(relative?bar.value+sign*amount:amount,0,max);
-   return bar.name;
-  }
-  return null;
+ function updateStat(bar,s){
+  const phrase=toNumbers(s).replace(/^(add|subtract) (\d+(?:\.\d+)?) (?:to|from) (?:the )?meter$/,'$1 meter by $2');
+  const m=phrase.match(/^(?:(set|make|change|update|adjust|raise|increase|add|boost|lower|reduce|decrease|subtract|drop) +)?(?:the +)?(?:(?:value|reading) of (?:the +)?)?meter(?: +(?:stat|meter|value|reading))? *(?:(to|at|by|=|:|[+−-]) *)?(-?\d+(?:\.\d+)?)(%?)(?: *\/ *(\d+(?:\.\d+)?))?$/);
+  if(!m)return false;
+  const [,verb,op,raw,percent,maximum]=m;
+  const max=maximum?Number(maximum):bar.max;
+  const amount=Number(raw)*(percent?max/100:1);
+  const relative=op==='by'||/^[-+−]$/.test(op)||(!op&&/^(add|subtract|raise|increase|boost|lower|decrease|drop|reduce)$/.test(verb));
+  if(!(max>0)||!Number.isFinite(max)||!Number.isFinite(amount)||(relative&&typeof bar.value!=='number'))return false;
+  const sign=op==='-'||op==='−'||/^(subtract|lower|decrease|reduce|drop)$/.test(verb)?-1:1;
+  bar.max=max;
+  bar.value=Engine.limit(relative?bar.value+sign*amount:amount,0,max);
+  return true;
  }
  function edit(state,text,last=''){
   if(typeof text!=='string'||!text.trim())return {error:'Enter a change first.'};
@@ -851,7 +952,7 @@ const Commands = (() => {
   const all=text.trim();
   if(/^(?:please )?(undo|redo|go back)(?: (?:that|the )?(?:last )?(?:change|edit))?[.!]?$/i.test(all))
     return {action:/redo/i.test(all)?'redo':'undo'};
-  const parsed=clauses(all);
+  const parsed=clauses(all,state.story.stats);
   if(!parsed)return {error:'Close the quotation marks before applying this edit.'};
   const {parts,literals}=parsed;
   if(parts.length>8)return {error:'Use up to eight edits at a time.'};
@@ -863,11 +964,18 @@ const Commands = (() => {
    if(!s||/^(?:keep|leave|without|do not|don't|never|nothing else|no other|but don't)\b/.test(s))continue;
    if(/\b(?:except|everything but|all but|anything but|other than|instead of|but not)\b/.test(s))
     return {error:'Name only the parts you want changed, for example “Hide the log and inventory”.'};
+   s=s.replace(/\bonly +/g,'');
+   // A quoted button name is a visibility target, never free-form input.
+   s=s.replace(/^((?:hide|show|restore|remove|unhide|enable|disable|turn on|turn off) (?:the )?)\u0001(\d+)\u0002(?: button)?$/, (whole,verb,id)=>{
+    const control=literals[Number(id)-1].trim().toLowerCase();
+    return /^(?:goal|objective|inventory|bag|log|history|title|time|clock|stats|meters)$/.test(control)?verb+control:whole;
+   });
    if(s.includes('\u0001')){
     const quoted=s.match(/^(?:(?:set|make|rename|change|replace|update|edit|write|call|rewrite|name) +)?(?:the +)?(.+?)(?: +(?:to|as|with|is|reads?))? *[:=]? *\u0001(\d+)\u0002$/);
     if(!quoted)return {error:'Try: Set the title to "Night Watch".'};
     const field=quoted[1],value=literals[Number(quoted[2])-1];
-    const listMatch=field.match(/^(choice|option|item) #?(\d+)$/);
+    const slot=reference(field);
+    const listMatch=slot?.kind==='choice'&&/^(?:choice(?: text| label)?|(?:text|label) of (?:the )?choice)$/.test(slot.phrase)?['','choice',slot.n]:toNumbers(field).match(/^(item) #?(\d+)$/);
     if(listMatch){
      const list=listMatch[1]==='item'?st.inventory:st.choices, i=Number(listMatch[2])-1;
      if(!list[i]||!value.trim())return {error:'Choose an existing item or choice and give it a name.'};
@@ -882,9 +990,21 @@ const Commands = (() => {
    if(/^(?:reset (?:the )?(?:theme|style|styles|design|layout)|restore (?:the )?defaults?|default theme)$/.test(s)){
     next.design=d=Engine.makeDesign(d.theme);target='';visibility=null;matched=true;continue;
    }
-   const stat=updateStat(st,s);
-   if(stat){names.add(stat);target='';visibility=null;matched=true;continue}
+   let ref=reference(s);
+   if(ref?.error)return {error:ref.error};
+   if(ref){
+    if(!ref.n&&s.includes('\u0003'))return {error:'That stat name is repeated. Use a number, for example “Set stat #2 to 47”.'};
+    if(!(ref.n>=1&&ref.n<=(ref.kind==='choice'?st.choices:st.stats).length))return {error:'Choose an existing choice or meter number, starting at 1.'};
+    s=ref.phrase;
+    if(ref.kind==='meter'&&updateStat(st.stats[ref.n-1],s)){
+     names.add(st.stats[ref.n-1].name);target='';visibility=null;matched=true;continue;
+    }
+   }
    const explicit=identify(s), theme=preset(s);
+   if(!explicit&&!ref){
+    const previous=target.match(/^(meter|choice)(\d+)$/);
+    if(previous)ref={kind:previous[1],n:Number(previous[2])};
+   }
    if(theme&&['','bg'].includes(explicit)&&/\b(?:theme|style|art|artwork|background|backdrop|image|illustration|switch|use|look|scene)\b/.test(s)){
     if(explicit==='bg'&&!/\btheme\b/.test(s)){
      d.art=theme;delete next.imageKey;target='bg';
@@ -897,34 +1017,52 @@ const Commands = (() => {
     d.art='auto';delete next.imageKey;target='bg';visibility=null;matched=true;continue;
    }
    s=toNumbers(s);
-   const t=explicit||target||'dialog';
+   const t=explicit||(target==='optionBackground'?'option':target==='paper'?'dialog':target)||'dialog';
+   const optionFill=explicit?/\b(?:backgrounds?|backdrops?|fills?|bg)\b/.test(s):target==='optionBackground';
+   const panel=explicit?/\b(?:background|fill|paper|bg)\b/.test(s)||
+    (/\b(?:box|panel|bubble)\b/.test(s)&&!/\b(?:body text|font|letters?|copy|box text|panel text|bubble text|text (?:of|in|inside))\b/.test(s)):target==='paper';
+   // Reject mixed scopes instead of letting the first noun win.
+   const groups=[/\b(?:speaker|character(?:'s)? name|nameplate)\b/,/\b(?:title|heading|headline)\b/,
+    /\b(?:stats?|status|statistics?|meters?|gauges?|readouts?|hud|attributes?)\b/,
+    /\b(?:choices?|options?|actions?|responses?|branches)\b/,/\b(?:accent|highlight)\b/,
+    /\b(?:dialog(?:ue)?|speech|chat|body|narration|bubble|panel)\b/];
+   if(groups.filter(re=>re.test(s)).length>1||/\b(?:either|except|or|both)\b/.test(s))return {error:'Name a single target for each change.'};
+   if(/\b(?:roles?|badges?|icons?|avatars?|portraits?|shadows?|captions?|location|reply|send|placeholders?|toolbars?|ruler)\b/.test(s))return {error:unsupported};
    const before={...d};
    let assigned=false;
    const set=(k,v)=>{d[k]=v;assigned=true};
-   const hide=/\b(hide|disable|remove|turn off|off|conceal|no)\b/.test(s);
+   const hide=/\b(hide|disable|remove|turn off|off|conceal|no)\b/.test(s.replace(named,''));
    const show=/\b(show|enable|unhide|display|bring back|restore|turn on|on again|visible)\b/.test(s);
-   if(switches[t] && !/\b(borders?|outline|corners?|bold|shadow)\b/.test(s)){
+   if(!explicit&&switches[t]&&(hide||show)&&!/\b(?:it|them|that)\b/.test(s))return {error:unsupported};
+   if(!ref && switches[t] && !/\b(borders?|outline|corners?|bold|shadow)\b/.test(s)){
     if(hide||show)visibility=!hide;
     else if(!/^(?:the )?(?:title|time|clock|stats|meters|inventory|log|goal|objective)$/.test(s))visibility=null;
     if(visibility!==null)set(switches[t],visibility);
    }else visibility=null;
    const color=parseColor(s);
+   if(s.includes('#')&&!/^([^#]*)(?:#(?:[\da-f]{6}|[\da-f]{3})\b)[^#]*$/.test(s))return {error:'Use a color such as #35d497.'};
    if(color){
-    if(!explicit){
-     // A color used on its own may continue a previous edit, never an unknown object.
-     const rest=s.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/i,'').replace(named,'')
-      .replace(/\b(?:change|set|make|turn|paint|use|it|that|them|to|in|the|same|a|colou?r|instead|now|too)\b/g,'').trim();
-     if(!target||rest)return {error:unsupported};
-    }
-    const key={stats:'statColor',title:'titleColor',option:'optionColor',accent:'accent',
-      dialog:/\b(?:dialog(?:ue)?|text|font|letters?|type|copy|speech|body|narration)\b/.test(s)&&!/\b(?:box|panel|background|fill|paper)\b/.test(s)?'dialogColor':'paper'}[t];
-    if(!key)return {error:'Specify the title, dialogue, panel, choices, meters or accent for a color change.'};
+    if(/\b(?:borders?|frames?|outlines?|corners?|tracks?|strokes?)\b/.test(s)||
+       (t==='stats'&&/\b(?:name|labels?|values?|numbers?|digits?|text|font|background|bg)\b/.test(s))||
+       (['speaker','title'].includes(t)&&/\b(?:background|bg|fill|button)\b/.test(s)))
+     return {error:'That part has no separate color control.'};
+    const scope=ref?.kind==='meter'?'stats':t;
+    if((!explicit&&!target)||!colorWords(s,scope))return {error:unsupported};
+    if(ref&&ref.kind!=='meter')return {error:'Use “Choice text color” or “Choice background” to color the whole group.'};
+    const key=ref?'meter'+ref.n+'Color':{stats:'statColor',title:'titleColor',option:optionFill?'optionBackground':'optionColor',
+     speaker:'speakerColor',accent:'accent',dialog:panel?'paper':'dialogColor'}[t];
+    if(!key)return {error:'Specify the title, speaker, dialogue, panel, choices, meters or accent for a color change.'};
     set(key,color);
+   }
+   if(ref?.kind==='meter'){
+    if(!color&&/^(?:(?:reset|clear|restore) (?:the )?meter(?: fill| colou?r)(?: colou?r)?|set (?:the )?meter(?: fill| colou?r)(?: colou?r)? to (?:default|inherit))$/.test(s))set('meter'+ref.n+'Color','');
+    else if(!color||typeof st.stats[ref.n-1]?.value!=='number')return {error:'Use a numeric meter and specify its value or fill color.'};
+    target='meter'+ref.n;matched=true;visibility=null;continue;
    }
    const pos=s.match(/\b(top|above|left|right|cent(?:er|re)(?:ed)?|middle)\b/);
    if(pos&&t==='stats'&&/^(top|above|left|right)$/.test(pos[1]))set('statsPos',pos[1]==='above'?'top':pos[1]);
    if(pos&&t==='dialog'&&!/^(top|above)$/.test(pos[1]))set('align',/^(left|right)$/.test(pos[1])?pos[1]:'center');
-   if(t==='option'){
+   if(t==='option'&&!ref){
     if(/\b(stack(?:ed)?|vertically|vertical|column|list|one per (?:line|row)|1 per (?:line|row)|in rows|under each other)\b/.test(s))set('mode','rows');
     else if(/\b(horizontal(?:ly)?|side by side|inline|cards|in (?:a |1 |one )?row|single row|1 line|across)\b/.test(s))set('mode','cards');
    }
@@ -933,7 +1071,17 @@ const Commands = (() => {
    const n=digits?Number(digits[0]):null;
    const downward=/\b(?:smaller|less|decrease|reduce|lower|thinner|tighter|shrink|shorter|down|minus|out|subtract|decrement)\b|-\s*\d/.test(clean);
    const abs=/\b(?:to|at|of)\s*(?:\d|\.)/.test(clean)||/[:=]\s*\d/.test(clean);
-   const rel=!abs&&(/\b(bigger|larger|increase|raise|more|thicker|increase|enlarge|grow|add|by|smaller|decrease|reduce|lower|shrink|minus|plus|subtract|less|up|down|in|out)\b|[+-]\s*\d/.test(clean));
+   const rel=!abs&&(/\b(bigger|larger|increase|raise|more|thicker|increase|enlarge|grow|add|by|another|extra|further|smaller|decrease|reduce|lower|shrink|minus|plus|subtract|less|up|down)\b|[+-]\s*\d/.test(clean)||(t==='bg'&&/\b(?:in|out)\b/.test(clean)));
+   if(ref?.kind==='choice'){
+    if(!st.choices[ref.n-1]||!sizeWords(clean,'option'))
+     return {error:'Only the font size can be styled per choice.'};
+    const key='choice'+ref.n+'Size';
+    const inherit=/\b(?:inherit|default|clear|reset)\b/.test(s);
+    if(!inherit&&n===null&&!rel)return {error:'Try “Set choice 2 size to 19px”.'};
+    const value=inherit?0:rel?Engine.limit((before[key]||d.optionSize)+(downward?-1:1)*(n??1),13,20):n;
+    if(value!==0&&!(value>=13&&value<=20))return {error:'Use a size from 13 to 20px, or 0 to inherit.'};
+    set(key,value);target='choice'+ref.n;matched=true;visibility=null;continue;
+   }
    function adjust(k,unit,sign=downward?-1:1){
     const delta=n===null?unit:(/\b(?:sizes?|steps?|levels?)\b/.test(clean)?n*unit:n);
     const value=n!==null&&!rel?n:before[k]+sign*delta;
@@ -961,7 +1109,8 @@ const Commands = (() => {
     else set('shade',d.shade+(bright?-1:1)*(downward?-1:1)*(n??8));
    }else if(t==='bg'&&/\b(?:zoom|scale|enlarge|shrink|larger|bigger|smaller|closer)\b/.test(s)){
     adjust('zoom',10);
-   }else if(sizes[t]&&(/\b(?:bigger|larger|smaller|enlarge|grow|shrink|size|sizes|increase|decrease|reduce|raise|lower)\b|\d\s*px\b|[+-]\s*\d/.test(clean))&&(n!==null||rel||downward)){
+   }else if(sizes[t]&&(/\b(?:bigger|larger|smaller|enlarge|grow|shrink|size|sizes|increase|decrease|reduce|raise|lower)\b|\d\s*(?:px|pixels?)\b|[+-]\s*\d/.test(clean))&&(n!==null||rel||downward)){
+    if(!sizeWords(clean,t))return {error:unsupported};
     adjust(sizes[t],t==='title'?3:1);
    }
    if((t==='dialog'||t==='title')&&/\b(?:sans|sans serif|serif|modern font|classic font)\b/.test(s)){
@@ -971,7 +1120,7 @@ const Commands = (() => {
     set('strong',!hide&&!/\b(unbold|regular|normal|less)\b/.test(s));
    }
    if(!assigned)return {error:unsupported};
-   target=t;matched=true;
+   target=t==='option'&&optionFill?'optionBackground':t==='dialog'&&panel?'paper':t;matched=true;
   }
   next.design=Engine.safeStyle(d,Engine.makeDesign(d.theme));
   const keys=Object.keys(next.design).filter(k=>state.design[k]!==next.design[k]);
@@ -1040,10 +1189,10 @@ function barHtml(b,i){
  const pct=typeof b.value==='number'?limit(100*b.value/b.max,0,100):0;
  const label=esc(b.name),value=esc(b.value);
  const num=typeof b.value==='number';
- return '<button class="meter" data-do="meters" title="'+label+' · '+value+(num?' / '+esc(b.max):'')+'"><span class="meterTitle">'+ico(statsIcon[i%5],16)+'<span>'+label+'</span><b>'+value+(num&&b.max!==100?'<small>/'+esc(b.max)+'</small>':'')+'</b></span>'+(num?'<span class="rail"><i style="width:'+pct+'%"></i></span>':'<span class="rail text"></span>')+'</button>';
+ const fill=state.design['meter'+(i+1)+'Color']||state.design.statColor;
+ return '<button class="meter" data-do="meters" title="'+label+' · '+value+(num?' / '+esc(b.max):'')+'"><span class="meterTitle'+(num?' numeric':'')+'">'+ico(statsIcon[i%5],16)+'<span>'+label+'</span><b>'+value+(num&&b.max!==100?'<small>/'+esc(b.max)+'</small>':'')+'</b></span>'+(num?'<span class="rail"><i style="width:'+pct+'%'+(fill?';background-color:'+fill:'')+'"></i></span>':'<span class="rail text"></span>')+'</button>';
 }
 function dialogInk(d,t){
- if(d.dialogColor)return d.dialogColor;
  if(!d.paper)return t.ink;
  const lum=[1,3,5].reduce((a,k,i)=>a+parseInt(d.paper.slice(k,k+2),16)*[.299,.587,.114][i],0);
  return lum>150?'#1e2a2a':'#fff9ef';
@@ -1052,17 +1201,24 @@ function renderStage(){
  const m=state,st=m.story,d=m.design,t=themes[d.theme],isInk=d.theme==='ink',tech=d.theme==='orbital';
  const art=currentArt(m);
  canvas.className='stage '+d.theme+' stats-'+d.statsPos+' align-'+d.align+' mode-'+d.mode;
- const colors={'accent':d.accent||t.color,'bar':d.statColor||t.stat,'title':d.titleColor|| (isInk?'#222f2c':'#fff3d5'),'paper':d.paper||t.fill,'paper-alpha':d.paperOpacity/100,'shadow':d.shade/100,'font-size':d.dialogSize+'px','title-size':d.titleSize+'px','line':d.spacing,'radius':d.radius+'px','weight':d.strong?700:500,'border':d.border+'px','stat-size':d.statSize+'px','choice-size':d.optionSize+'px','choice-radius':d.optionRadius+'px','ink':t.ink,'focus':uploaded.has(m.imageKey)||sharedArt?'50%':themes[artName(m)].pos,'zoom':d.zoom/100,'display-font':'var(--'+d.titleFont+')','body-font':'var(--'+d.dialogFont+')'};
+ const colors={'accent':d.accent||t.color,'bar':t.stat,'title':d.titleColor|| (isInk?'#222f2c':'#fff3d5'),'paper':d.paper||t.fill,'paper-alpha':d.paperOpacity/100,'shadow':d.shade/100,'font-size':d.dialogSize+'px','title-size':d.titleSize+'px','line':d.spacing,'radius':d.radius+'px','weight':d.strong?700:500,'border':d.border+'px','stat-size':d.statSize+'px','choice-size':d.optionSize+'px','choice-radius':d.optionRadius+'px','ink':t.ink,'focus':uploaded.has(m.imageKey)||sharedArt?'50%':themes[artName(m)].pos,'zoom':d.zoom/100,'display-font':'var(--'+d.titleFont+')','body-font':'var(--'+d.dialogFont+')'};
  const bg=colors.paper,lum=[1,3,5].reduce((a,k,i)=>a+parseInt(bg.slice(k,k+2),16)*[.299,.587,.114][i],0);
  colors['fixed-ink']=t.ink;colors['fixed-paper']=t.fill;
- colors.ink=dialogInk(d,t);colors['option-ink']=d.optionColor||colors.ink;
+ colors.ink=dialogInk(d,t);
+ colors['speaker-ink']=d.speakerColor||colors.accent;
+ colors['speech-ink']=d.dialogColor||colors.ink;
+ colors['option-ink']=d.optionColor||colors.ink;
+ colors['option-bg']=d.optionBackground||'';
  canvas.classList.toggle('pale',lum>150);
  for(const [k,v] of Object.entries(colors))canvas.style.setProperty('--'+k,v);
  const sectionTitle='<div class="workHeading">'+(d.showTitle?'<div class="headingBox" data-region="title">'+(isInk?'<span class="seal" aria-hidden="true"><svg width="22" height="29" viewBox="0 0 22 29" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 17 8 5l3 6 2-4 7 10M2 21l5-3 6 2 6-2M4 24h14M8 13v4m6-5v5"/></svg></span>':tech?'<span class="shipMark">'+ico('cube',32)+'</span>':compass())+'<div class="workName'+(st.title.length>12?' longName':'')+'"><h2 title="'+esc(st.title)+'">'+esc(st.title)+'</h2><div class="byline">'+(t.label+' &nbsp;/&nbsp; '+zero(m.turn+1))+'</div></div></div>':'')+
  '<div class="location">'+ico('location',15)+'<span title="'+esc(st.location)+'">'+esc(st.location)+'</span>'+(d.showTime?'<i></i>'+ico('clock',14)+'<time>'+esc(st.time)+'</time>':'')+'</div></div>';
  const stats=d.showStats?'<aside class="meters" aria-label="Stats" data-region="stats">'+st.stats.slice(0,3).map(barHtml).join('')+(st.stats.length>3?'<button class="extra" data-do="meters">+'+(st.stats.length-3)+'</button>':'')+'</aside>':'';
  const actions='<div class="tools" data-region="tools">'+(d.showGoal?tag('mark','goal','Goal'):'')+(d.showBag?tag('bag','bag','Inventory'):'')+(d.showRecord?tag('book','log','Log'):'')+'</div>';
- const buttons=st.choices.map((label,i)=>'<button data-choice="'+i+'" title="'+esc(label)+'"><i>'+(tech?'['+zero(i+1)+']':isInk?['I','II','III','IV','V','VI'][i]:zero(i+1))+'</i><span>'+esc(label)+'</span></button>').join('');
+ const buttons=st.choices.map((label,i)=>{
+  const size=d['choice'+(i+1)+'Size'];
+  return '<button data-choice="'+i+'"'+(size?' style="font-size:'+size+'px"':'')+' title="'+esc(label)+'"><i>'+(tech?'['+zero(i+1)+']':isInk?['I','II','III','IV','V','VI'][i]:zero(i+1))+'</i><span>'+esc(label)+'</span></button>';
+ }).join('');
  canvas.innerHTML='<div class="backdrop" aria-hidden="true"><img class="art" decoding="sync" alt="" src="'+esc(art)+'"><div class="wash"></div></div><div class="film" aria-hidden="true"></div><div class="hud">'+sectionTitle+stats+'</div>'+
  '<div class="sceneFoot">'+
  '<section class="dialogue" data-region="dialogue">'+(tech?'<i class="ruler"></i>':'<i class="corner a"></i><i class="corner b"></i>')+
@@ -1131,7 +1287,7 @@ function tuning(){
  const d=state.design,t=themes[d.theme];
  return '<div class="labelRow"><h2>Layout</h2><button class="link" data-do="resetStyle">'+ico('reset',14)+'Reset style</button></div>'+
  selectRow('statsPos',['Left','Right','Top'])+selectRow('align',['Left','Center','Right'])+selectRow('mode',['Stack','Row'])+
- '<section class="sSection"><h2>Colors & lighting</h2><div class="swatches">'+['accent','statColor','titleColor','paper','dialogColor','optionColor'].map((k,i)=>'<label><input type="color" data-prop="'+k+'" value="'+(d[k]||[t.color,t.stat,d.theme==='ink'?'#222f2c':'#fff3d5',t.fill,dialogInk(d,t),dialogInk(d,t)][i])+'">'+['Accent','Meters','Title','Panel','Dialogue','Choices'][i]+'</label>').join('')+'</div>'+['shade','zoom','paperOpacity'].map(k=>range(k)).join('')+'</section>'+
+ '<section class="sSection"><h2>Colors & lighting</h2><div class="swatches">'+['accent','statColor','titleColor','paper','dialogColor','optionColor','speakerColor','optionBackground'].map((k,i)=>'<label><input type="color" data-prop="'+k+'" value="'+(d[k]||[t.color,t.stat,d.theme==='ink'?'#222f2c':'#fff3d5',t.fill,dialogInk(d,t),dialogInk(d,t),d.accent||t.color,d.paper||t.fill][i])+'">'+['Accent','Meters','Title','Panel','Dialogue','Choices','Speaker','Choice fill'][i]+'</label>').join('')+'</div>'+['shade','zoom','paperOpacity'].map(k=>range(k)).join('')+'</section>'+
  '<section class="sSection"><h2>Type & borders</h2>'+selectRow('dialogFont',['Serif','Sans serif'])+selectRow('titleFont',['Serif','Sans serif'])+['dialogSize','titleSize','optionSize','statSize','spacing','radius','optionRadius','border'].map(k=>range(k)).join('')+'</section>'+
  '<section class="sSection"><h2>Visibility</h2><div class="checks">'+['showTitle','showTime','showStats','showGoal','showBag','showRecord','strong'].map(k=>'<label><input type="checkbox" data-prop="'+k+'" '+(d[k]?'checked':'')+'>'+Commands.labels[k]+'</label>').join('')+'</div></section>';
 }
@@ -1141,7 +1297,7 @@ function fields(){
  return '<div class="labelRow"><h2>Story details</h2><button class="link" data-do="import">'+ico('codes',16)+'Import JSON</button></div>'+
  field('title','Story title',72)+'<div class="two">'+field('location','Location')+field('time','Time',45)+field('speaker','Speaker',50)+field('role','Role',36)+'</div>'+field('opening','Dialogue',4200,3)+
  '<section class="sSection"><div class="labelRow"><h2>Stats</h2><button class="link" data-do="addStat">'+ico('expand',15)+'Add</button></div><div class="statLine captions"><span>Name</span><span>Value or text</span><span>Max</span><span></span></div>'+
- st.stats.map((bar,i)=>'<div class="statLine">'+['name','value','max'].map((k,j)=>'<input data-index="'+i+'" data-stat="'+k+'" aria-label="Stat '+(i+1)+[' name',' value',' maximum'][j]+'" value="'+esc(bar[k])+'" maxlength="'+[42,72,16][j]+'" '+(j===2?'type="number" min="0.01" step="any"':'')+'>').join('')+'<button class="icon-btn" data-remove="'+i+'" title="Remove stat" aria-label="Remove stat" '+(st.stats.length<=1?'disabled':'')+'>'+ico('trash',16)+'</button></div>').join('')+'<p class="helper">Numbers stay between zero and the maximum. Enter a slash to keep a value as text. The scene shows three stats. Select a meter to see them all.</p></section>'+
+ st.stats.map((bar,i)=>'<div class="statLine">'+['name','value','max'].map((k,j)=>'<input data-index="'+i+'" data-stat="'+k+'" aria-label="Stat '+(i+1)+[' name',' value',' maximum'][j]+'" value="'+esc(bar[k])+'" maxlength="'+[160,72,16][j]+'" '+(j===2?'type="number" min="0.01" step="any"':'')+'>').join('')+'<button class="icon-btn" data-remove="'+i+'" title="Remove stat" aria-label="Remove stat" '+(st.stats.length<=1?'disabled':'')+'>'+ico('trash',16)+'</button></div>').join('')+'<p class="helper">Numbers stay between zero and the maximum. Enter a slash to keep a value as text. The scene shows three stats. Select a meter to see them all.</p></section>'+
  '<section class="sSection">'+field('goal','Objective',300,2)+'<label class="inputLabel">Choices · One per line, up to six<textarea required data-list="choices" rows="3">'+esc(st.choices.join('\n'))+'</textarea></label><label class="inputLabel">Inventory · One item per line<textarea data-list="inventory" rows="3">'+esc(st.inventory.join('\n'))+'</textarea></label></section>';
 }
 function renderSide(keep=false){
@@ -1227,8 +1383,12 @@ function inspectScene(id){
 function help(){
  const shortcuts=[...Commands.samples,'Set title to "Night Watch"','Hide inventory','Use sans serif for dialogue','Title size 36','Hide the log','Zoom the background to 110%'];
  const stat=state.story.stats.find(item=>typeof item.value==='number'&&item.name);
- if(stat)shortcuts.push('Set '+stat.name+' to '+Math.round(stat.max/2)+'/'+stat.max);
- show('help','Quick edit examples','<p class="lead">Choose a command to try it. You can undo any edit. Use “a little bigger” to keep working on the same text.</p><div class="samples">'+shortcuts.map(t=>'<button data-example="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><p class="helper">Put new story text in quotes so it stays separate from style changes. For example, “Make the title gold” changes the color. “Set title to &quot;Gold&quot;” renames the story.</p><p class="helper">Use Style and Data for precise changes. Outside text fields, press ⌘ / Ctrl + Z to undo, add Shift to redo, or press Esc to leave play mode.</p>');
+ if(stat){
+  const repeated=state.story.stats.filter(x=>x.name.toLowerCase()===stat.name.toLowerCase()).length>1;
+  const name=repeated?'stat #'+(state.story.stats.indexOf(stat)+1):stat.name;
+  shortcuts.push('Set '+name+' to '+Math.round(stat.max/2)+'/'+stat.max);
+ }
+ show('help','Quick edit examples','<p class="lead">Choose a command to try it. You can undo any edit. Use “a little bigger” to keep working on the same text.</p><div class="samples">'+shortcuts.map(t=>'<button data-example="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><p class="helper">Put new story text in quotes so it stays separate from style changes. For example, “Make the title gold” changes the color. “Set title to &quot;Gold&quot;” renames the story.</p><p class="helper">Count choices and meters from 1. If two stats have the same name, use a number such as “Set stat #2 to 47”. Use “Reset choice 2 size” or “Reset meter 2 color” to follow the group again.</p><p class="helper">Use Style and Data for precise changes. Outside text fields, press ⌘ / Ctrl + Z to undo, add Shift to redo, or press Esc to leave play mode.</p>');
 }
 function about(){
  show('about','Muye · Story Studio','<p class="lead">Build a playable scene from a character card or a short story. Try an example or import your own JSON.</p><dl class="facts"><dt>Style and story</dt><dd>Switch themes without rewriting the story. Swap the artwork, arrange the meters or edit individual lines. On desktop, the phone icon previews a 390 × 844 screen.</dd><dt>Quick edits</dt><dd>Try “Move stats left” or “Make the dialogue bigger.” Commands run locally. Each sample has three rounds of written choices. Free replies pick a branch without calling a language model.</dd><dt>Save your work</dt><dd>Before closing the page, export a JSON project to keep editing or an HTML file to play offline. Only the HTML file includes custom artwork. Share only work you have permission to use.</dd><dt>Credits</dt><dd>The interface, fictional stories and illustrations were made with AI assistance.</dd></dl>'+riskHint+'<div class="actions">'+toolBtn('help','Try commands')+primary('import','Import a story')+'</div>');
@@ -1286,7 +1446,7 @@ function editField(el){
    const raw=el.value.trim(),n=Number(raw);
    if(a.stat==='max'){if(!Number.isFinite(n)||n<=0)return;bar.max=n}
    else if(a.stat==='value')bar.value=raw!==''&&Number.isFinite(n)?limit(n,0,bar.max):raw;
-   else bar.name=raw;
+   else bar.name=Engine.statName(raw);
    label='Stats';key=i+'-'+a.stat;
  }
  if(a.list){
@@ -1342,7 +1502,12 @@ function bind(){
     delete m.imageKey;m.design.art=a.art;commit(m,'Artwork changed');if(isSmall())toggleEditor(false);
   }
   if(a.set){m.design[a.set]=a.to;commit(m,'Changed · '+Commands.labels[a.set])}
-  if(a.remove!==undefined&&m.story.stats.length>1){m.story.stats.splice(Number(a.remove),1);commit(m,'Remove stat')}
+  if(a.remove!==undefined&&m.story.stats.length>1){
+   const i=Number(a.remove);
+   m.story.stats.splice(i,1);
+   for(let n=i+1;n<16;n++)m.design['meter'+n+'Color']=m.design['meter'+(n+1)+'Color'];
+   m.design.meter16Color='';target='';commit(m,'Remove stat');
+  }
  });
  document.addEventListener('submit',e=>{
    e.preventDefault();
